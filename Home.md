@@ -106,8 +106,8 @@ ________________________________________________________________________________
 ## GET ADDRESS BALLANCE
 
 **GET** : /address/ballance/:currencyid/:address
-currencyid == 0 bitcoin 
-currencyid == 1 testnet bitcoin
+1. currencyid == 0 bitcoin 
+1. currencyid == 1 testnet bitcoin
 full list : https://github.com/satoshilabs/slips/blob/master/slip-0044.md
 
 **AUTHORIZATION  JWT**
