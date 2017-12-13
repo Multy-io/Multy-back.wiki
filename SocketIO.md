@@ -2,7 +2,8 @@
 
 ## TODO
 1. Add version path to event endpoints
-2. Make 
+2. Make getExchange event non-blocking
+
 ## Conection
 Client must set next headers for creating a socketIO connection with server:
 * `userID`: user identificator 
@@ -10,7 +11,7 @@ Client must set next headers for creating a socketIO connection with server:
 * `jwtToken`: JWT token for user authentication
 
 ## Events
-Currently there is one event, which is represented by next JSON-object in `/transactionData` event:
+Currently there is 2 event, which is represented by next JSON-object in `/transactionData` event:
 ```
 {
    transactionType: "outcoming", // or "incoming"
@@ -19,6 +20,13 @@ Currently there is one event, which is represented by next JSON-object in `/tran
    txid: "tx_id"
 }
 ```
+
+GetExchange
+
+Request:
+{From: "RUB", To: "BTC"}
+Response:
+{"Currency":"RUB","Value":0.000001,"Error":""}
 
 # Firebase 
 
