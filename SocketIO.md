@@ -21,13 +21,16 @@ Currently there is 2 event, which is represented by next JSON-object in `/transa
 }
 ```
 
-GetExchange (endpoint "/getExchangeReq")
+GetExchange (endpoint `/getExchangeReq`)
 
 Request:
+```
 {From: "RUB", To: "BTC"}
+```
 Response:
+```
 {"Currency":"RUB","Value":0.000001,"Error":""}
-
+```
 # Firebase 
 
 For push notifications Multy uses Firebase Cloud Messaging. 
