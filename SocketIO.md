@@ -1,4 +1,8 @@
 # SocketIO
+
+## TODO
+1. Add version path to event endpoints
+2. Make 
 ## Conection
 Client must set next headers for creating a socketIO connection with server:
 * `userID`: user identificator 
