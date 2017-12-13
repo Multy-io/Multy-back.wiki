@@ -21,7 +21,7 @@ Currently there is 2 event, which is represented by next JSON-object in `/transa
 }
 ```
 
-GetExchange
+GetExchange (endpoint "/getExchangeReq")
 
 Request:
 {From: "RUB", To: "BTC"}
