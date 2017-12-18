@@ -6,7 +6,7 @@ Auntheficate user to server
 
 POST
 ```
-88.198.47.112:7778/auth
+localhost:7778/auth
 ```
 ### Request body
 
@@ -25,7 +25,7 @@ Do not supply a request body with this method.
 ##### Request
 
 ```
-88.198.47.112:7778/auth
+localhost:7778/auth
 ```
 
 ##### Response
@@ -45,7 +45,7 @@ Create wallet
 
 POST
 ```
-88.198.47.112:7778/api/v1/wallet
+localhost:7778/api/v1/wallet
 ```
 ### Request body
 
@@ -68,7 +68,7 @@ POST
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/wallet
+localhost:7778/api/v1/wallet
 ```
 ######REQUEST BODY
 ```
@@ -97,7 +97,7 @@ join address to wallet
 
 POST
 ```
-88.198.47.112:7778/api/v1/address
+localhost:7778/api/v1/address
 ```
 ### Request body
 
@@ -118,7 +118,7 @@ POST
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/address
+localhost:7778/api/v1/address
 ```
 ######REQUEST BODY
 ```
@@ -146,7 +146,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/wallets/restore
+localhost:7778/api/v1/wallets/restore
 ```
 
 ### Aunthefication header
@@ -159,7 +159,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/wallets/restore
+localhost:7778/api/v1/wallets/restore
 ```
 
 
@@ -218,7 +218,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/wallets/verbose
+localhost:7778/api/v1/wallets/verbose
 ```
 
 ### Aunthefication header
@@ -231,7 +231,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/wallets/verbose
+localhost:7778/api/v1/wallets/verbose
 ```
 
 
@@ -284,7 +284,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/wallet/:WALLET_INDEX/verbose/
+localhost:7778/api/v1/wallet/:WALLET_INDEX/verbose/
 ```
 
 ### Aunthefication header
@@ -297,7 +297,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/wallet/0/verbose/
+localhost:7778/api/v1/wallet/0/verbose/
 ```
 
 
@@ -345,7 +345,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/address/balance/:CURRENCY_ID/:ADDRESS
+localhost:7778/api/v1/address/balance/:CURRENCY_ID/:ADDRESS
 ```
 
 ### Aunthefication header
@@ -358,7 +358,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/address/balance/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+localhost:7778/api/v1/address/balance/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
 ```
 
 
@@ -380,7 +380,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/outputs/spendable/:CURRENCY_ID/:ADDRESS
+localhost:7778/api/v1/outputs/spendable/:CURRENCY_ID/:ADDRESS
 ```
 
 ### Aunthefication header
@@ -393,7 +393,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/outputs/spendable/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+localhost:7778/api/v1/outputs/spendable/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
 ```
 
 
@@ -428,7 +428,7 @@ _____
 
 GET
 ```
-88.198.47.112:7778/api/v1/transaction/feerate
+localhost:7778/api/v1/transaction/feerate
 ```
 
 ### Aunthefication header
@@ -441,7 +441,7 @@ GET
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/transaction/feerate
+localhost:7778/api/v1/transaction/feerate
 ```
 
 
@@ -468,7 +468,7 @@ _____
 
 POST
 ```
-88.198.47.112:7778/api/v1/transaction/send/1
+localhost:7778/api/v1/transaction/send/1
 ```
 ### Request body
 
@@ -488,7 +488,7 @@ POST
 ##### Request
 
 ```
-88.198.47.112:7778/api/v1/wallet
+localhost:7778/api/v1/wallet
 ```
 ######REQUEST BODY
 ```
