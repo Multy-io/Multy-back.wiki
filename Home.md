@@ -1,115 +1,507 @@
-## AUTHORIZATION
+# AUTH
 
-**POST** : /auth
+Auntheficate user to server
 
-**REQUEST BODY**
+### HTTP Request
 
-`{`
-	`"userID":STRING,`
-	`"deviceID":STRING,`
-	`"deviceType":INT`
-	`"pushToken":STRING`
-`}`
+POST
+```
+88.198.47.112:7778/auth
+```
+### Request body
 
-**EXAMPLE OUTPUT:**
-
-`{`
-    `"expire": "TIME STAMP",`
-    `"token": "TOKEN"`
-`}`
-
-
-____________________________________________________________________________________________________________
-## ADD WALLET 
-
-**POST** : /api/v1/wallet
-
-**AUTHORIZATION  JWT**
-
-**REQUEST BODY**
-
-`{  `
-	`"currencyID":INT,`
-	`"address":STRING,`
-	`"addressIndex":INT,`
-	`"walletIndex":INT,`
-	`"walletName":STRING`
-`}`
-
-**EXAMPLE OUTPUT:**
-
-`{`
-    `"code": 201,`
-    `"message": "Created"`
-`}`
+| Parameter | Type |
+|:----------|:-----|
+|userID| STRING |
+| deviceID | STRING |
+| deviceType | INT |
+| pushToken | STRING |
 
 
-____________________________________________________________________________________________________________
-## ADD ADDRESS TO WALLET
+Do not supply a request body with this method.
 
-**POST** : /api/v1/address
+### Example
 
-**AUTHORIZATION  JWT**
+##### Request
 
-**REQUEST BODY**
+```
+88.198.47.112:7778/auth
+```
 
-`{  `
-	`"walletIndex":INT,`
-	`"address":STRING,`
-	`"addressIndex":INT`
-`}`
+##### Response
 
+```
+{
+    "expire": "2017-12-18T23:25:54+01:00",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTM2MzU5NTQsImlkIjoiamVrYWJvbHQ0Iiwib3JpZ19pYXQiOjE1MTM2MzIzNTR9.BTLduNmo90DEXM3HzsaL6gdHsSC9_yKCBQ4IDIlB_h8"
+}
+```
+_____
+# ADD WALLET
 
-EXAMPLE OUTPUT:
+Create wallet
 
-`{`
-    `"code": 200,`
-    `"message": "OK"`
-`}`
+### HTTP Request
 
-____________________________________________________________________________________________________________
-## GET FEE RATE 
+POST
+```
+88.198.47.112:7778/api/v1/wallet
+```
+### Request body
 
-**GET** : /api/v1/transaction/feerate
-
-**AUTHORIZATION  JWT**
-
-**EXAMPLE OUTPUT:**
-
-1)good case 
-
-`{`
-    `"Fast": INT,`
-    `"Medium": INT,`
-    `"Slow": INT,`
-    `"VeryFast": INT,`
-    `"VerySlow": INT`
-`}`
-
-2)bad case
-`{`
-   `"code":   INT,`
-  `"message":STRING,`
-`}`
+| Parameter | Type |
+|:----------|:-----|
+| currencyID | INT |
+| address | STRING |
+| addressIndex | INT |
+| walletIndex | INT |
+| walletName | STRING |
 
 
-____________________________________________________________________________________________________________
-## GET SPENDABLE OUTPUTS
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
 
-**GET** : /outputs/spendable/:currencyid/:addr
+### Example
 
-**AUTHORIZATION  JWT**
+##### Request
 
-____________________________________________________________________________________________________________
+```
+88.198.47.112:7778/api/v1/wallet
+```
+######REQUEST BODY
+```
+{  
+	"currencyID":0,
+	"address":"mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
+	"addressIndex":44,
+	"walletIndex":1,
+	"walletName":"boi"
+}
+```
+##### Response
 
-____________________________________________________________________________________________________________
-## GET ADDRESS BALLANCE
+```
+{
+    "code": 200,
+    "message": "wallet created"
+}
+```
+_____
+# ADD ADDRESS TO WALLET
 
-**GET** : /address/ballance/:currencyid/:address
-1. currencyid == 0 bitcoin 
-2. currencyid == 1 testnet bitcoin
-3.full list : https://github.com/satoshilabs/slips/blob/master/slip-0044.md
+join address to wallet
 
-**AUTHORIZATION  JWT**
+### HTTP Request
 
-____________________________________________________________________________________________________________
+POST
+```
+88.198.47.112:7778/api/v1/address
+```
+### Request body
+
+| Parameter | Type |
+|:----------|:-----|
+| walletIndex | INT |
+| address | STRING |
+| addressIndex | INT |
+
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/address
+```
+######REQUEST BODY
+```
+{  
+	"walletIndex":2,
+	"address":"mnebRrhavHjmjq4W5RdyoofAWjbBkbEqmZ",
+	"addressIndex":0
+}
+
+```
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "addres created"
+}
+```
+_____
+# RESTORE WALLET DATA
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/wallets/restore
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/wallets/restore
+```
+
+
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "OK",
+    "wallets": [
+        {
+            "currencyID": 0,
+            "walletIndex": 0,
+            "walletName": "boi",
+            "lastActionTime": "2017-12-18T16:52:04.429+01:00",
+            "dateOfCreation": "2017-12-18T16:52:04.429+01:00",
+            "addresses": [
+                {
+                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
+                    "addressindex": 0,
+                    "amount": 0,
+                    "spendableoutputs": null
+                },
+                {
+                    "address": "mnebRrhavHjmjq4W5RdyoofAWjbBkbEqmZ",
+                    "addressindex": 1,
+                    "amount": 0,
+                    "spendableoutputs": []
+                }
+            ]
+        },
+        {
+            "currencyID": 0,
+            "walletIndex": 1,
+            "walletName": "boi",
+            "lastActionTime": "2017-12-18T23:02:48.285+01:00",
+            "dateOfCreation": "2017-12-18T23:02:48.285+01:00",
+            "addresses": [
+                {
+                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
+                    "addressindex": 44,
+                    "amount": 0,
+                    "spendableoutputs": []
+                }
+            ]
+        }
+    ]
+}
+```
+_____
+# WALLET DATA VERBOSE
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/wallets/verbose
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/wallets/verbose
+```
+
+
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "OK",
+    "wallets": [
+        {
+            "walletindex": 0,
+            "addresses": [
+                {
+                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
+                    "addressindex": 0,
+                    "amount": 0,
+                    "spendableoutputs": null
+                },
+                {
+                    "address": "n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg",
+                    "addressindex": 1,
+                    "amount": 373959251,
+                    "spendableoutputs": [
+                        {
+                            "txid": "4745ad96ec7fe551f693b63982764bc284afba077f19180c64efd757a7658786",
+                            "txoutid": 0,
+                            "txoutamount": 449218,
+                            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+                        },
+                        {
+                            "txid": "647f606017217d781c34fc0b98f85846c9eade1b315b28ad3ebe781df427e8f8",
+                            "txoutid": 0,
+                            "txoutamount": 112304,
+                            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+_____
+# VERBOSE BY WALLET ID
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/wallet/:WALLET_INDEX/verbose/
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/wallet/0/verbose/
+```
+
+
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "OK",
+    "wallet": [
+        {
+            "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
+            "addressindex": 0,
+            "amount": 0,
+            "spendableoutputs": null
+        },
+        {
+            "address": "n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg",
+            "addressindex": 1,
+            "amount": 373959251,
+            "spendableoutputs": [
+                {
+                    "txid": "4745ad96ec7fe551f693b63982764bc284afba077f19180c64efd757a7658786",
+                    "txoutid": 0,
+                    "txoutamount": 449218,
+                    "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+                },
+                {
+                    "txid": "647f606017217d781c34fc0b98f85846c9eade1b315b28ad3ebe781df427e8f8",
+                    "txoutid": 0,
+                    "txoutamount": 112304,
+                    "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+                }            
+            ]
+        }
+    ]
+}
+```
+_____
+# ADDRESS BALLANCE
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/address/balance/:CURRENCY_ID/:ADDRESS
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/address/balance/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+```
+
+
+
+##### Response
+
+```
+{
+    "ballance": 373959251,
+    "code": 200,
+    "message": "OK"
+}
+```
+_____
+# ADDRESS SPENDABLE OUTPUTS
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/outputs/spendable/:CURRENCY_ID/:ADDRESS
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/outputs/spendable/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+```
+
+
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "OK",
+    "outs": [
+        {
+            "txid": "4745ad96ec7fe551f693b63982764bc284afba077f19180c64efd757a7658786",
+            "txoutid": 0,
+            "txoutamount": 449218,
+            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+        },
+        {
+            "txid": "647f606017217d781c34fc0b98f85846c9eade1b315b28ad3ebe781df427e8f8",
+            "txoutid": 0,
+            "txoutamount": 112304,
+            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+        }
+    ]
+}
+```
+_____
+# FEE RATE
+
+
+### HTTP Request
+
+GET
+```
+88.198.47.112:7778/api/v1/transaction/feerate
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/transaction/feerate
+```
+
+
+
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "OK",
+    "speeds": {
+        "VerySlow": 0,
+        "Slow": 0,
+        "Medium": 0,
+        "Fast": 0,
+        "VeryFast": 0
+    }
+}
+```
+_____
+# SEND RAW TRANSACTION
+
+### HTTP Request
+
+POST
+```
+88.198.47.112:7778/api/v1/transaction/send/1
+```
+### Request body
+
+| Parameter | Type |
+|:----------|:-----|
+| transaction | STRING |
+
+
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+88.198.47.112:7778/api/v1/wallet
+```
+######REQUEST BODY
+```
+{
+	"transaction":"kek"
+}
+```
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "wallet created"
+    "txid":"76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+}
+```
