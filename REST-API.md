@@ -169,40 +169,59 @@ localhost:7778/api/v1/wallets/verbose
 
 ```
 {
-    "code": 200,
-    "message": "OK",
-    "wallets": [
-        {
-            "walletindex": 0,
-            "addresses": [
-                {
-                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
-                    "addressindex": 0,
-                    "amount": 0,
-                    "spendableoutputs": null
-                },
-                {
-                    "address": "n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg",
-                    "addressindex": 1,
-                    "amount": 373959251,
-                    "spendableoutputs": [
-                        {
-                            "txid": "4745ad96ec7fe551f693b63982764bc284afba077f19180c64efd757a7658786",
-                            "txoutid": 0,
-                            "txoutamount": 449218,
-                            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
-                        },
-                        {
-                            "txid": "647f606017217d781c34fc0b98f85846c9eade1b315b28ad3ebe781df427e8f8",
-                            "txoutid": 0,
-                            "txoutamount": 112304,
-                            "txoutscript": "76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
+	"code": 200,
+	"message": "OK",
+	"topindex": 2,
+	"wallets": [
+		{
+			"currencyid": 2,
+			"walletindex": 2,
+			"walletname": "sobaka2",
+			"lastactiontime": 1515575622,
+			"dateofcreation": 1515575622,
+			"addresses": [
+				{
+					"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
+					"addressindex": 1,
+					"amount": 32500000,
+					"spendableoutputs": [
+						{
+							"txid": "ca342696b8df0d4409ab523c87095422c551ccc1958f28644eb5381c2e068ae6",
+							"txoutid": 0,
+							"txoutamount": 32500000,
+							"txoutscript": "76a914699b4d7ad2e1ebcd8417a9f3615d2bafcc7bf89288ac",
+							"addressindex": 1,
+							"txstatus": "in block confirmed",
+							"stockexchangerate": [
+								{
+									"exchanges": {
+										"usd_btc": 0.00007279927576095505,
+										"eth_btc": 0.09107799828052521,
+										"eth_usd": 1250.300048828125,
+										"btc_usd": 13736.400390625
+									},
+									"timestamp": 1515577812,
+									"stock_exchange": "Poloniex"
+								},
+								{
+									"exchanges": {
+										"eur_btc": 0.00008335729991378544,
+										"usd_btc": 0.00007168474337946942,
+										"eth_btc": 0.09094999730587006,
+										"eth_usd": 1270.3900146484375,
+										"eth_eur": 1089,
+										"btc_usd": 13949.9697265625
+									},
+									"timestamp": 1515577812,
+									"stock_exchange": "Gdax"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
 }
 ```
 _____
