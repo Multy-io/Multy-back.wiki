@@ -1,3 +1,4 @@
+
 # AUTH
 
 Auntheficate user to server
@@ -503,5 +504,143 @@ localhost:7778/api/v1/wallet
     "code": 200,
     "message": "wallet created"
     "txid":"76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+}
+```
+_____
+# TRANSACTION HISTORY
+
+### HTTP Request
+
+GET
+```
+localhost:7778/api/v1/wallets/transactions/:walletindex
+```
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+localhost:7778/api/v1/wallets/transactions/2
+```
+
+
+
+##### Response
+
+```
+{
+	"code": 200,
+	"history": [
+		{
+			"txid": "1b487fea796bf967b1f1d7bcf9f70719690279a11007e2b4ade16a58a29bd034",
+			"txhash": "720430b020e34bdbc2101758c8a7f740d6b4925c3fdd3b571b72838b34675f9c",
+			"txoutscript": "76a914699b4d7ad2e1ebcd8417a9f3615d2bafcc7bf89288ac",
+			"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
+			"txstatus": "in block confirmed",
+			"txoutamount": 0.65,
+			"txoutid": 0,
+			"walletindex": 2,
+			"blocktime": 1515576630,
+			"blockheight": -1,
+			"txfee": 100000,
+			"stockexchangerate": [
+				{
+					"exchanges": {
+						"usd_btc": 0.0000732726334442059,
+						"eth_btc": 0.09473499655723572,
+						"eth_usd": 1291.1199951171875,
+						"btc_usd": 13647.66015625
+					},
+					"timestamp": 1515576622,
+					"stock_exchange": "Poloniex"
+				},
+				{
+					"exchanges": {
+						"eur_btc": 0.00008382250943801346,
+						"usd_btc": 0.00007258142427294358,
+						"eth_btc": 0.09474000334739685,
+						"eth_usd": 1309,
+						"eth_eur": 1119,
+						"btc_usd": 13777.6298828125
+					},
+					"timestamp": 1515576622,
+					"stock_exchange": "Gdax"
+				}
+			],
+			"txinputs": [
+				{
+					"address": "2NFcjdpshq9BmsgW8qCSENQ1aetZtVXHHRA",
+					"amount": 1760928119
+				}
+			],
+			"txoutputs": [
+				{
+					"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
+					"amount": 65000000
+				},
+				{
+					"address": "2N1GvwyyGPmxoux7SJV1nZMwyhC3czjwVx7",
+					"amount": 1695828119
+				}
+			]
+		}
+	],
+	"message": "OK"
+}
+```
+# SERVER CONFIG
+### HTTP Request
+
+GET
+```
+localhost:7778/server/config
+```
+
+### Example
+
+##### Request
+
+```
+localhost:7778/server/config
+```
+
+
+
+##### Response
+
+```
+{
+	"android": {
+		"hard": 1,
+		"soft": 1
+	},
+	"api": "0.01",
+	"ios": {
+		"hard": 1,
+		"soft": 18
+	},
+	"servertime": 1515581323,
+	"stockexchanges": {
+		"gdax": [
+			"eur_btc",
+			"usd_btc",
+			"eth_btc",
+			"eth_usd",
+			"eth_eur",
+			"btc_usd"
+		],
+		"poloniex": [
+			"usd_btc",
+			"eth_btc",
+			"eth_usd",
+			"btc_usd"
+		]
+	}
 }
 ```
