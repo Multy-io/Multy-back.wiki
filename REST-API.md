@@ -1,4 +1,5 @@
 
+
 # AUTH
 
 Auntheficate user to server
@@ -591,7 +592,7 @@ localhost:7778/server/config
 	}
 }
 ```
-
+___
 # DELETE WALLET
 ### HTTP Request
 
@@ -615,6 +616,33 @@ localhost:7778/api/v1/wallet/2
 ```
 {
 	"code": 20,
+	"message": "OK"
+}
+```
+___
+# CHANGE WALLET NAME
+### HTTP Request
+
+POST
+```
+localhost:7778/api/v1/wallet/name/:walletindex/:walletname
+```
+
+### Example
+
+##### Request
+
+```
+localhost:7778/api/v1/wallet/name/2/multywallet
+```
+
+
+
+##### Response
+
+```
+{
+	"code": 200,
 	"message": "OK"
 }
 ```
