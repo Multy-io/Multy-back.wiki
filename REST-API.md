@@ -644,3 +644,30 @@ localhost:7778/server/config
 	}
 }
 ```
+
+# DELETE WALLET
+### HTTP Request
+
+DELETE
+```
+localhost:7778/api/v1/wallet/2
+```
+
+### Example
+
+##### Request
+
+```
+localhost:7778/api/v1/wallet/2
+```
+
+
+
+##### Response
+
+```
+{
+	"code": 20,
+	"message": "OK"
+}
+```
