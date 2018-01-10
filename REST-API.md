@@ -139,80 +139,8 @@ localhost:7778/api/v1/address
     "message": "addres created"
 }
 ```
-_____
-# RESTORE WALLET DATA
 
-
-### HTTP Request
-
-GET
-```
-localhost:7778/api/v1/wallets/restore
-```
-
-### Aunthefication header
-| Key | Value |
-|:----------|:-----|
-|Authorization|Bearer token|
-
-### Example
-
-##### Request
-
-```
-localhost:7778/api/v1/wallets/restore
-```
-
-
-
-##### Response
-
-```
-{
-    "code": 200,
-    "message": "OK",
-    "wallets": [
-        {
-            "currencyID": 0,
-            "walletIndex": 0,
-            "walletName": "boi",
-            "lastActionTime": "2017-12-18T16:52:04.429+01:00",
-            "dateOfCreation": "2017-12-18T16:52:04.429+01:00",
-            "addresses": [
-                {
-                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
-                    "addressindex": 0,
-                    "amount": 0,
-                    "spendableoutputs": null
-                },
-                {
-                    "address": "mnebRrhavHjmjq4W5RdyoofAWjbBkbEqmZ",
-                    "addressindex": 1,
-                    "amount": 0,
-                    "spendableoutputs": []
-                }
-            ]
-        },
-        {
-            "currencyID": 0,
-            "walletIndex": 1,
-            "walletName": "boi",
-            "lastActionTime": "2017-12-18T23:02:48.285+01:00",
-            "dateOfCreation": "2017-12-18T23:02:48.285+01:00",
-            "addresses": [
-                {
-                    "address": "mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
-                    "addressindex": 44,
-                    "amount": 0,
-                    "spendableoutputs": []
-                }
-            ]
-        }
-    ]
-}
-```
-_____
-# WALLET DATA VERBOSE
+# ALL WALLETS DATA VERBOSE
 
 
 ### HTTP Request
