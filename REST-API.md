@@ -638,7 +638,7 @@ localhost:7778/api/v1/wallet/name/:walletindex
 ##### Request
 
 ```
-localhost:7778/api/v1/wallet/name/2/multywallet
+localhost:7778/api/v1/wallet/name/2
 
 {
 	"walletname":"kek"
