@@ -625,8 +625,13 @@ ___
 
 POST
 ```
-localhost:7778/api/v1/wallet/name/:walletindex/:walletname
+localhost:7778/api/v1/wallet/name/:walletindex
 ```
+| Parameter | Type |
+|:----------|:-----|
+|walletname| STRING |
+
+
 
 ### Example
 
@@ -634,6 +639,10 @@ localhost:7778/api/v1/wallet/name/:walletindex/:walletname
 
 ```
 localhost:7778/api/v1/wallet/name/2/multywallet
+
+{
+	"walletname":"kek"
+}
 ```
 
 
