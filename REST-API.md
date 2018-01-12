@@ -1,5 +1,6 @@
 
 
+
 # AUTH
 
 Auntheficate user to server
@@ -598,7 +599,7 @@ ___
 
 DELETE
 ```
-localhost:7778/api/v1/wallet/2
+localhost:7778/api/v1/wallet/:walletindex
 ```
 
 ### Example
