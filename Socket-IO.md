@@ -20,19 +20,22 @@ Currently there is 2 event, which is represented by next JSON-object in `/transa
 }
 ```
 
-### Get exchange from Poloniex (endpoint `/exchangePoloniex`) and Gdax (endpoint `/exchangeGdax`)
+### Get exchange from Poloniex (endpoint `exchangePoloniex`) and Gdax (endpoint `exchangeGdax`)
 
 Response:
 ```
-"ExchangeRate": {
-	"eur_btc": float64,
-	"usd_btc" float64,
-	"eth_btc" float64,
-	"eth_usd" float64,
-	"eth_eur" float64,
-	"btc_usd" float64
+{
+"EURtoBTC":0,
+"USDtoBTC":7.418815768634956e-05,
+"ETHtoBTC":0.08747900277376175, 
+"ETHtoUSD":1182.2099609375,
+"ETHtoEUR":0,
+"BTCtoUSD":13479.240234375
 }
 ```
+
+Notice, that there are similar responces for this two events, but in `Poloniex` case `ETHtoEUR` and `EURtoBTC` are always empty, because this exchange doesn't supports this rates. It is possible to ignore this fields.
+
 # Firebase 
 
 For push notifications Multy uses Firebase Cloud Messaging. 
