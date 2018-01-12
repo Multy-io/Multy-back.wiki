@@ -1,12 +1,11 @@
 # SocketIO
 
 ## TODO
-1. Add version path to event endpoints
-2. Make getExchange event non-blocking
+* Add version path to event endpoints
 
-## Conection
+## Connection
 Client must set next headers for creating a socketIO connection with server:
-* `userID`: user identificator 
+* `userID`: user identifier
 * `deviceType`: field, which identifies device type: it could be `android` or `ios`
 * `jwtToken`: JWT token for user authentication
 
@@ -21,15 +20,18 @@ Currently there is 2 event, which is represented by next JSON-object in `/transa
 }
 ```
 
-### GetExchange (endpoint `/getExchangeReq`)
+### Get exchange from Poloniex (endpoint `/exchangePoloniex`) and Gdax (endpoint `/exchangeGdax`)
 
-Request:
-```
-{From: "RUB", To: "BTC"}
-```
 Response:
 ```
-{"Currency":"RUB","Value":0.000001,"Error":""}
+"ExchangeRate": {
+	"eur_btc": float64,
+	"usd_btc" float64,
+	"eth_btc" float64,
+	"eth_usd" float64,
+	"eth_eur" float64,
+	"btc_usd" float64
+}
 ```
 # Firebase 
 
