@@ -1,6 +1,3 @@
-
-
-
 # AUTH
 
 Auntheficate user to server
@@ -31,7 +28,7 @@ Do not supply a request body with this method.
 localhost:7778/auth
 ```
 
-##### Response
+#### Response
 
 ```
 {
@@ -68,12 +65,12 @@ localhost:7778/api/v1/wallet
 
 ### Example
 
-##### Request
+#### Request
 
 ```
 localhost:7778/api/v1/wallet
 ```
-######REQUEST BODY
+#### REQUEST BODY
 ```
 {  
 	"currencyID":0,
@@ -109,6 +106,7 @@ localhost:7778/api/v1/address
 | walletIndex | INT |
 | address | STRING |
 | addressIndex | INT |
+| currencyID | INT |
 
 
 ### Aunthefication header
@@ -123,17 +121,18 @@ localhost:7778/api/v1/address
 ```
 localhost:7778/api/v1/address
 ```
-######REQUEST BODY
+####REQUEST BODY
 ```
 {  
 	"walletIndex":2,
 	"address":"mnebRrhavHjmjq4W5RdyoofAWjbBkbEqmZ",
 	"addressIndex":0
+	"currencyID":0,
 }
 
 ```
 
-##### Response
+#### Response
 
 ```
 {
@@ -149,7 +148,7 @@ localhost:7778/api/v1/address
 
 GET
 ```
-localhost:7778/api/v1/wallets/verbose
+localhost:7778/api/v1/wallets/verbose/:currencyid
 ```
 
 ### Aunthefication header
@@ -164,8 +163,6 @@ localhost:7778/api/v1/wallets/verbose
 ```
 localhost:7778/api/v1/wallets/verbose
 ```
-
-
 
 ##### Response
 
@@ -227,14 +224,14 @@ localhost:7778/api/v1/wallets/verbose
 }
 ```
 _____
-# VERBOSE BY WALLET ID
+# VERBOSE BY WALLET INDEX
 
 
 ### HTTP Request
 
 GET
 ```
-localhost:7778/api/v1/wallet/:WALLET_INDEX/verbose/
+localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid
 ```
 
 ### Aunthefication header
@@ -247,7 +244,7 @@ localhost:7778/api/v1/wallet/:WALLET_INDEX/verbose/
 ##### Request
 
 ```
-localhost:7778/api/v1/wallet/0/verbose/
+localhost:7778/api/v1/wallet/2/verbose/0
 ```
 
 
@@ -330,7 +327,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/outputs/spendable/:CURRENCY_ID/:ADDRESS
+localhost:7778/api/v1/outputs/spendable/:currencyid/:addr
 ```
 
 ### Aunthefication header
@@ -343,7 +340,7 @@ localhost:7778/api/v1/outputs/spendable/:CURRENCY_ID/:ADDRESS
 ##### Request
 
 ```
-localhost:7778/api/v1/outputs/spendable/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+localhost:7778/api/v1/outputs/spendable/0/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
 ```
 
 
@@ -378,7 +375,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/transaction/feerate
+localhost:7778/api/v1/transaction/feerate/:currencyid
 ```
 
 ### Aunthefication header
@@ -391,7 +388,7 @@ localhost:7778/api/v1/transaction/feerate
 ##### Request
 
 ```
-localhost:7778/api/v1/transaction/feerate
+localhost:7778/api/v1/transaction/feerate/0
 ```
 
 
@@ -418,7 +415,7 @@ _____
 
 POST
 ```
-localhost:7778/api/v1/transaction/send/1
+localhost:7778/api/v1/transaction/send/:currencyid
 ```
 ### Request body
 
@@ -440,7 +437,7 @@ localhost:7778/api/v1/transaction/send/1
 ```
 localhost:7778/api/v1/wallet
 ```
-######REQUEST BODY
+####REQUEST BODY
 ```
 {
 	"transaction":"kek"
@@ -451,7 +448,7 @@ localhost:7778/api/v1/wallet
 ```
 {
     "code": 200,
-    "message": "wallet created"
+    "message": "sent"
     "txid":"76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
 }
 ```
@@ -462,7 +459,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/wallets/transactions/:walletindex
+localhost:7778/api/v1/wallets/transactions/:currencyid/:walletindex/
 ```
 
 ### Aunthefication header
@@ -472,15 +469,13 @@ localhost:7778/api/v1/wallets/transactions/:walletindex
 
 ### Example
 
-##### Request
+#### Request
 
 ```
-localhost:7778/api/v1/wallets/transactions/2
+localhost:7778/api/v1/wallets/transactions/0/2
 ```
 
-
-
-##### Response
+#### Response
 
 ```
 {
@@ -558,10 +553,7 @@ localhost:7778/server/config
 ```
 localhost:7778/server/config
 ```
-
-
-
-##### Response
+#### Response
 
 ```
 {
@@ -599,20 +591,20 @@ ___
 
 DELETE
 ```
-localhost:7778/api/v1/wallet/:walletindex
+localhost:7778/api/v1/wallet/:currencyid/:walletindex
 ```
 
 ### Example
 
-##### Request
+#### Request
 
 ```
-localhost:7778/api/v1/wallet/2
+localhost:7778/api/v1/wallet/0/0
 ```
 
 
 
-##### Response
+#### Response
 
 ```
 {
@@ -626,7 +618,7 @@ ___
 
 POST
 ```
-localhost:7778/api/v1/wallet/name/:walletindex
+localhost:7778/api/v1/wallet/name/:currencyid/:walletindex
 ```
 | Parameter | Type |
 |:----------|:-----|
@@ -636,7 +628,7 @@ localhost:7778/api/v1/wallet/name/:walletindex
 
 ### Example
 
-##### Request
+#### Request
 
 ```
 localhost:7778/api/v1/wallet/name/2
@@ -645,10 +637,7 @@ localhost:7778/api/v1/wallet/name/2
 	"walletname":"kek"
 }
 ```
-
-
-
-##### Response
+#### Response
 
 ```
 {
