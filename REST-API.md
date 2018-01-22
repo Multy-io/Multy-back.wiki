@@ -562,11 +562,15 @@ localhost:7778/server/config
 		"soft": 1
 	},
 	"api": "0.01",
+	"donate": {
+		"BTC": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
+		"ETH": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa"
+	},
 	"ios": {
 		"hard": 1,
 		"soft": 18
 	},
-	"servertime": 1515581323,
+	"servertime": 1516633810,
 	"stockexchanges": {
 		"gdax": [
 			"eur_btc",
