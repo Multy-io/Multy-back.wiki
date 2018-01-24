@@ -148,7 +148,7 @@ localhost:7778/api/v1/address
 
 GET
 ```
-localhost:7778/api/v1/wallets/verbose/:currencyid
+localhost:7778/api/v1/wallets/verbose
 ```
 
 ### Aunthefication header
