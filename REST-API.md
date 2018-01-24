@@ -190,7 +190,7 @@ localhost:7778/api/v1/wallets/verbose
 							"txoutamount": 32500000,
 							"txoutscript": "76a914699b4d7ad2e1ebcd8417a9f3615d2bafcc7bf89288ac",
 							"addressindex": 1,
-							"txstatus": "in block confirmed",
+							"txstatus": 1,
 							"stockexchangerate": [
 								{
 									"exchanges": {
@@ -486,7 +486,7 @@ localhost:7778/api/v1/wallets/transactions/0/2
 			"txhash": "720430b020e34bdbc2101758c8a7f740d6b4925c3fdd3b571b72838b34675f9c",
 			"txoutscript": "76a914699b4d7ad2e1ebcd8417a9f3615d2bafcc7bf89288ac",
 			"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
-			"txstatus": "in block confirmed",
+			"txstatus": 1,
 			"txoutamount": 0.65,
 			"txoutid": 0,
 			"walletindex": 2,
