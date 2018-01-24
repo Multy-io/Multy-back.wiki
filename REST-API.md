@@ -478,65 +478,127 @@ localhost:7778/api/v1/wallets/transactions/0/2
 #### Response
 
 ```
-{
-	"code": 200,
-	"history": [
-		{
-			"txid": "1b487fea796bf967b1f1d7bcf9f70719690279a11007e2b4ade16a58a29bd034",
-			"txhash": "720430b020e34bdbc2101758c8a7f740d6b4925c3fdd3b571b72838b34675f9c",
-			"txoutscript": "76a914699b4d7ad2e1ebcd8417a9f3615d2bafcc7bf89288ac",
-			"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
-			"txstatus": 1,
-			"txoutamount": 0.65,
-			"txoutid": 0,
-			"walletindex": 2,
-			"blocktime": 1515576630,
-			"blockheight": -1,
-			"txfee": 100000,
-			"stockexchangerate": [
-				{
-					"exchanges": {
-						"usd_btc": 0.0000732726334442059,
-						"eth_btc": 0.09473499655723572,
-						"eth_usd": 1291.1199951171875,
-						"btc_usd": 13647.66015625
-					},
-					"timestamp": 1515576622,
-					"stock_exchange": "Poloniex"
-				},
-				{
-					"exchanges": {
-						"eur_btc": 0.00008382250943801346,
-						"usd_btc": 0.00007258142427294358,
-						"eth_btc": 0.09474000334739685,
-						"eth_usd": 1309,
-						"eth_eur": 1119,
-						"btc_usd": 13777.6298828125
-					},
-					"timestamp": 1515576622,
-					"stock_exchange": "Gdax"
-				}
-			],
-			"txinputs": [
-				{
-					"address": "2NFcjdpshq9BmsgW8qCSENQ1aetZtVXHHRA",
-					"amount": 1760928119
-				}
-			],
-			"txoutputs": [
-				{
-					"address": "mq9MHpAABk84zP5br9hD6s1QJaHjLZxND5",
-					"amount": 65000000
-				},
-				{
-					"address": "2N1GvwyyGPmxoux7SJV1nZMwyhC3czjwVx7",
-					"amount": 1695828119
-				}
-			]
-		}
-	],
-	"message": "OK"
-}
+Alex Pro, [Jan 24, 2018, 1:01:12 PM]:
+... { 
+        address =         ( 
+            mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ 
+        ); 
+        blockheight = 0; 
+        blocktime = "-1"; 
+        mempooltime = 1516786024; 
+        stockexchangerate =         ( 
+                        { 
+                exchanges =                 { 
+                    "btc_usd" = "10278.6103515625"; 
+                    "eth_btc" = "0.09116999804973602"; 
+                    "eth_usd" = "937.0399780273438"; 
+                    "usd_btc" = "9.728941615614268e-05"; 
+                }; 
+                "stock_exchange" = Poloniex; 
+                timestamp = 1516786024; 
+            }, 
+                        { 
+                exchanges =                 { 
+                    "btc_usd" = 10800; 
+                    "eth_btc" = "0.09150999784469604"; 
+                    "eth_eur" = "810.5"; 
+                    "eth_usd" = "986.9400024414062"; 
+                    "eur_btc" = "0.0001124355965828363"; 
+                    "usd_btc" = "9.259259259259259e-05"; 
+                }; 
+                "stock_exchange" = Gdax; 
+                timestamp = 1516786024; 
+            } 
+        ); 
+        txfee = 100000; 
+        txhash = 8f07cbfaed675bce28086899bbbfde7c0d90e08e75348c8c70aa9833ae2b59cd; 
+        txid = fb499ad342efd90479449a1f27e2a7ce21202bae4dedcfef5dde74b860d8469f; 
+        txinputs =         ( 
+                        { 
+                address = 2N8qYei4s3wn6JhJCQzF2y4PJkcYv4hL8u6; 
+                amount = 993075473654; 
+            } 
+        ); 
+        txoutamount = 32500000; 
+        txoutputs =         ( 
+                        { 
+                address = mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ; 
+                amount = 32500000; 
+            }, 
+                        { 
+                address = 2N93BCBXjxQNvYt2uoUzMwUQGVk26bz3y5D; 
+                amount = 993042873654; 
+            } 
+        ); 
+        txoutscript = 01000000000101d2055a1c419ce0ed45f6fff87f0fa4fb5140a37da2e651ba3dccf2eec78ee33c0100000017160014ec6948a430069b2e4ddfbb4b0cf9199b7b8e2dbaffffffff0220e9ef01000000001976a914ced3c5779ce102ecd2bf448435a50378ed62a61688ac36bdf735e700000017a914ad3ab01ee816c040f61489a7192c4a34e937642b8702483045022100d8c380b54715f91d2ed930811a86cfbfd611e534420996f3ce734fd8dcf12ed902204007c44320f487b77f54996130d26dcddb19cc96c2e10b0f71f553396e12ee690121038e6178337ce1322112653fc70da2cd35ac7ea532df118aadc53bc4f97ede80cc00000000; 
+        txstatus = 1; 
+        walletsinput =         ( 
+        ); 
+        walletsoutput =         ( 
+                        { 
+                address =                 { 
+                    addresoutindex = 0; 
+                    address = mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ; 
+                    addressindex = 0; 
+                    amount = 32500000; 
+                }; 
+                userid = 26DBGGC21DxBp6e5crWQg9L4NyTURnUVYcfmfAKSUySjVgSvGh; 
+                walletindex = 0; 
+            } 
+        ); 
+    }, 
+        { 
+        address =         ( 
+            mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ 
+        ); 
+        blockheight = 0; 
+        blocktime = "-1"; 
+        mempooltime = 1516786113; 
+        stockexchangerate =         ( 
+                        { 
+                exchanges =                 { 
+                    "btc_usd" = "10278.6103515625"; 
+                    "eth_btc" = "0.09116999804973602"; 
+                    "eth_usd" = "937.0399780273438"; 
+                    "usd_btc" = "9.728941615614268e-05"; 
+                }; 
+                "stock_exchange" = Poloniex; 
+                timestamp = 1516786104; 
+            }, 
+                        { 
+                exchanges =                 { 
+                    "btc_usd" = 10800; 
+                    "eth_btc" = "0.09149999916553497"; 
+                    "eth_eur" = "810.5"; 
+                    "eth_usd" = "986.9400024414062"; 
+                    "eur_btc" = "0.0001123917502260183"; 
+                    "usd_btc" = "9.259259259259259e-05"; 
+                };
+
+"stock_exchange" = Gdax; 
+                timestamp = 1516786104; 
+            } 
+        ); 
+        txfee = 100000; 
+        txhash = 7c81955b7ad6929857d6ba540292f92e98353130512c997871d090c42047c0ac; 
+        txid = 1f560c82ced79ed5019198beea43524ef287b4a37dd2320c80042b7c047251cf; 
+        txinputs =         ( 
+                        { 
+                address = 2MsY2VjG5JVo72zGsR6SNP6QgaDvw9pkS3Q; 
+                amount = 21200001786; 
+            } 
+        ); 
+        txoutamount = 16250000; 
+        txoutputs =         ( 
+                        { 
+                address = mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ; 
+                amount = 16250000; 
+            }, 
+                        { 
+                address = 2MtdWGpR4A6HedMoaNjgSwDzyd8okj5nJXZ; 
+                amount = 21183651786; 
+            } 
+        );...
 ```
 # SERVER CONFIG
 ### HTTP Request
