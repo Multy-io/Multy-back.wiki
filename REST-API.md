@@ -747,13 +747,13 @@ ___
 
 POST
 ```
-localhost:7778/api/v1/wallet/name/:currencyid/:walletindex
+localhost:7778/api/v1/wallet/name
 ```
 | Parameter | Type |
 |:----------|:-----|
 |walletname| STRING |
-
-
+|currencyID| INT |
+|walletIndex| INT |
 
 ### Example
 
