@@ -1,3 +1,4 @@
+
 # AUTH
 
 Auntheficate user to server
@@ -452,6 +453,68 @@ localhost:7778/api/v1/wallet
     "txid":"76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
 }
 ```
+# SEND HD RAW TRANSACTION
+
+### HTTP Request
+
+POST
+```
+localhost:7778/api/v1/transaction/send/:currencyid
+```
+### Request body
+
+| Parameter | Type |
+|:----------|:-----|
+| currencyid | INT |
+| payload | STRUCT |
+
+	Payload struct
+| Parameter | Type |
+|:----------|:-----|
+| address | STRING |
+| addressindex | INT |
+| walletindex | INT |
+| transaction | STRING |
+| ishd | BOOL |
+
+IsHD field  needed set to true if you make an hd transaction
+
+
+### Aunthefication header
+| Key | Value |
+|:----------|:-----|
+|Authorization|Bearer token|
+
+### Example
+
+##### Request
+
+```
+localhost:7778/api/v1/wallet
+```
+####REQUEST BODY
+```
+{
+ "currencyid": 0,
+ "payload": {
+  "address": "kke",
+  "addressindex": 1,
+  "walletindex": 0,
+  "transaction": "kke",
+  "ishd": true
+ }
+}
+```
+##### Response
+
+```
+{
+    "code": 200,
+    "message": "sent"
+    "txid":"76a914ec4814cecf2cc4d2b87d02456928a26ccde9b66788ac"
+}
+```
+
 _____
 # TRANSACTION HISTORY
 
