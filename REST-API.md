@@ -459,7 +459,7 @@ localhost:7778/api/v1/wallet
 
 POST
 ```
-localhost:7778/api/v1/transaction/send/:currencyid
+localhost:7778/api/v1/transaction/send
 ```
 ### Request body
 
@@ -763,7 +763,9 @@ localhost:7778/api/v1/wallet/name
 localhost:7778/api/v1/wallet/name/2
 
 {
-	"walletname":"kek"
+ "walletname": "kek",
+ "currencyID": 0,
+ "walletIndex": 0
 }
 ```
 #### Response
