@@ -901,15 +901,37 @@ localhost:7778/server/config
 		"soft": 1
 	},
 	"api": "0.01",
-	"donate": {
-		"BTC": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
-		"ETH": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa"
-	},
+	"donate": [
+		{
+			"Address": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
+			"OS": "android",
+			"Description": "standard",
+			"Currency": "BTC"
+		},
+		{
+			"Address": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
+			"OS": "IOS",
+			"Description": "standard",
+			"Currency": "BTC"
+		},
+		{
+			"Address": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa",
+			"OS": "IOS",
+			"Description": "standard",
+			"Currency": "ETH"
+		},
+		{
+			"Address": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa",
+			"OS": "IOS",
+			"Description": "standard",
+			"Currency": "ETH"
+		}
+	],
 	"ios": {
 		"hard": 1,
 		"soft": 18
 	},
-	"servertime": 1516633810,
+	"servertime": 1518700809,
 	"stockexchanges": {
 		"gdax": [
 			"eur_btc",
