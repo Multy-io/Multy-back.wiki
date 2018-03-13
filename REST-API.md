@@ -990,6 +990,7 @@ localhost:7778/api/v1/wallet/name
 |walletname| STRING |
 |currencyID| INT |
 |walletIndex| INT |
+|networkID| INT |
 
 ### Example
 
@@ -1002,6 +1003,7 @@ localhost:7778/api/v1/wallet/name/2
  "walletname": "kek",
  "currencyID": 0,
  "walletIndex": 0
+ "networkID": 0
 }
 ```
 #### Response
