@@ -174,7 +174,13 @@ localhost:7778/api/v1/wallets/verbose
 	"topindexes": [
 		{
 			"currencyid": 0,
+                        "networkid":0,
 			"topindex": 3
+		},
+                {
+			"currencyid": 60,
+                        "networkid":0,
+			"topindex": 1
 		}
 	],
 	"wallets": [
@@ -349,7 +355,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid
+localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid/:networkid
 ```
 
 ### Aunthefication header
@@ -362,7 +368,7 @@ localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid
 ##### Request
 
 ```
-localhost:7778/api/v1/wallet/2/verbose/0
+localhost:7778/api/v1/wallet/2/verbose/0/0
 ```
 
 
@@ -370,19 +376,44 @@ localhost:7778/api/v1/wallet/2/verbose/0
 ##### Response
 
 ```
+Ethereum wallet
+
 {
 	"code": 200,
 	"message": "OK",
-	"topindexes": [
-		{
-			"currencyid": 0,
-			"topindex": 3
-		}
-	],
-	"wallets": [
-		{
+	"wallet":{
+ 
+                    "currencyid":60,
+                    "networkid":0,
+                    "walletindex":0,
+                    "walletname":"mY awesome Ethereum wallet",
+                    "lastactiontime":1234553,
+                    "dateofcreation":12312312,
+                    "nonce":1,
+                    "balance":123456789123456789,
+                    "pending":"true",
+                    "addresses":[
+                                {
+                                        "lastActionTime": 1517320476,
+					"address": "0xMiGR2q7nSFawjifK5vhixSAeHoH2Do5yKu",
+					"addressindex": 0,
+					"amount": 123456789012345678,
+                                }
+                                ]
+                    
+                }
+}
+	
+Bitcoin wallet
+
+{
+	"code": 200,
+	"message": "OK",
+	"wallet":{
+   
 			"currencyid": 0,
 			"walletindex": 0,
+                        "networkid":0,
 			"walletname": "leshhhhha",
 			"lastactiontime": 1517322474,
 			"dateofcreation": 1517320476,
@@ -433,93 +464,11 @@ localhost:7778/api/v1/wallet/2/verbose/0
 					]
 				}
 			]
-		},
-		{
-			"currencyid": 0,
-			"walletindex": 1,
-			"walletname": "Personal",
-			"lastactiontime": 1517322474,
-			"dateofcreation": 1517322474,
-			"addresses": [
-				{
-					"lastActionTime": 1517322474,
-					"address": "mnFuUUTBjrYS4SaAYpMxqQMKhu1E7fTgR6",
-					"addressindex": 0,
-					"amount": 4978940,
-					"spendableoutputs": [
-						{
-							"txid": "ad94a40e1989303b62e613ab67a301b5cfb0eb5b988febf6b5542973c89e01c3",
-							"txoutid": 0,
-							"txoutamount": 4978940,
-							"txoutscript": "76a91449f04968d246a0728af15972c5524c46623f6c9988ac",
-							"address": "mnFuUUTBjrYS4SaAYpMxqQMKhu1E7fTgR6",
-							"userid": "2bPz7hrZ1wAMUASVQMq1iMPTA5tvqjrsVcf4rGpSWyJ619YYzG",
-							"walletindex": 1,
-							"addressindex": 0,
-							"txstatus": 2,
-							"stockexchangerate": [
-								{
-									"exchanges": {
-										"eur_btc": 0,
-										"usd_btc": 0.0000943649908832729,
-										"eth_btc": 0.10753200203180313,
-										"eth_usd": 1138.989990234375,
-										"eth_eur": 0,
-										"btc_usd": 10597.150390625
-									},
-									"timestamp": 1517322473,
-									"stock_exchange": "Poloniex"
-								},
-								{
-									"exchanges": {
-										"eur_btc": 0.00011651888453649891,
-										"usd_btc": 0.00009501187648456056,
-										"eth_btc": 0.10739000141620636,
-										"eth_usd": 1127.5,
-										"eth_eur": 917.8900146484375,
-										"btc_usd": 10525
-									},
-									"timestamp": 1517322473,
-									"stock_exchange": "Gdax"
-								}
-							]
-						}
-					]
-				},
-				{
-					"lastActionTime": 1517323545,
-					"address": "mpcoJoFaLg4StZEap3rfP3j9c2vHFyMdxh",
-					"addressindex": 1,
-					"amount": 0,
-					"spendableoutputs": []
-				},
-				{
-					"lastActionTime": 1517324057,
-					"address": "mtB3R4yyk6A6hzvXJ57xKXzk1M3TcXCJJz",
-					"addressindex": 2,
-					"amount": 0,
-					"spendableoutputs": []
-				}
-			]
-		},
-		{
-			"currencyid": 0,
-			"walletindex": 2,
-			"walletname": "Personal",
-			"lastactiontime": 1517322480,
-			"dateofcreation": 1517322480,
-			"addresses": [
-				{
-					"lastActionTime": 1517322480,
-					"address": "miiu7vfVGHF273MwJYyu4VEsvqPn7BhYsx",
-					"addressindex": 0,
-					"amount": 0,
-					"spendableoutputs": []
-				}
-			]
-		}
-	]
+		 
+                }
 }
+
+
 ```
 _____
 # ADDRESS BALLANCE
