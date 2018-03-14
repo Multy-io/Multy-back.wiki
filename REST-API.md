@@ -178,6 +178,28 @@ localhost:7778/api/v1/wallets/verbose
 		}
 	],
 	"wallets": [
+
+                { 
+                    "currencyid":60,
+                    "networkid":0,
+                    "walletindex":0,
+                    "walletname":"mY awesome Ethereum wallet",
+                    "lastactiontime":1234553,
+                    "dateofcreation":12312312,
+                    "nonce":1
+                    "balance":123456789123456789,
+                    "pending":"true",
+                    "addresses":[
+                                {
+                                        "lastActionTime": 1517320476,
+					"address": "0xMiGR2q7nSFawjifK5vhixSAeHoH2Do5yKu",
+					"addressindex": 0,
+					"amount": 123456789012345678,
+                                }
+                                ]
+                    
+                },
+
 		{
 			"currencyid": 0,
 			"walletindex": 0,
