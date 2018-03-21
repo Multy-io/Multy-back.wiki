@@ -1,4 +1,5 @@
 
+
 # AUTH
 
 Auntheficate user to server
@@ -53,6 +54,7 @@ localhost:7778/api/v1/wallet
 | Parameter | Type |
 |:----------|:-----|
 | currencyID | INT |
+| networkID | INT |
 | address | STRING |
 | addressIndex | INT |
 | walletIndex | INT |
@@ -75,6 +77,7 @@ localhost:7778/api/v1/wallet
 ```
 {  
 	"currencyID":0,
+	"networkID":0,
 	"address":"mnbf5JSRmpKrzVhpYNCzhjbcMhMQFSTy9U",
 	"addressIndex":44,
 	"walletIndex":1,
@@ -107,7 +110,9 @@ localhost:7778/api/v1/address
 | walletIndex | INT |
 | address | STRING |
 | addressIndex | INT |
+| networkID | INT |
 | currencyID | INT |
+
 
 
 ### Aunthefication header
@@ -129,6 +134,7 @@ localhost:7778/api/v1/address
 	"address":"mnebRrhavHjmjq4W5RdyoofAWjbBkbEqmZ",
 	"addressIndex":0
 	"currencyID":0,
+	"networkID":0,
 }
 
 ```
@@ -355,7 +361,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid/:networkid
+localhost:7778/api/v1/wallets/transactions/:currencyid/:networkid/:walletindex
 ```
 
 ### Aunthefication header
@@ -368,7 +374,7 @@ localhost:7778/api/v1/wallet/:walletindex/verbose/:currencyid/:networkid
 ##### Request
 
 ```
-localhost:7778/api/v1/wallet/2/verbose/0/0
+localhost:7778/api/v1/wallet/2/verbose/0/0/0
 ```
 
 
@@ -471,41 +477,6 @@ Bitcoin wallet
 
 ```
 _____
-# ADDRESS BALLANCE
-
-
-### HTTP Request
-
-GET
-```
-localhost:7778/api/v1/address/balance/:CURRENCY_ID/:ADDRESS
-```
-
-### Aunthefication header
-| Key | Value |
-|:----------|:-----|
-|Authorization|Bearer token|
-
-### Example
-
-##### Request
-
-```
-localhost:7778/api/v1/address/balance/1/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
-```
-
-
-
-##### Response
-
-```
-{
-    "ballance": 373959251,
-    "code": 200,
-    "message": "OK"
-}
-```
-_____
 # ADDRESS SPENDABLE OUTPUTS
 
 
@@ -513,7 +484,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/outputs/spendable/:currencyid/:addr
+localhost:7778/api/v1/outputs/spendable/:currencyid/:networkid/:addr
 ```
 
 ### Aunthefication header
@@ -526,7 +497,7 @@ localhost:7778/api/v1/outputs/spendable/:currencyid/:addr
 ##### Request
 
 ```
-localhost:7778/api/v1/outputs/spendable/0/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
+localhost:7778/api/v1/outputs/spendable/0/0/n34J7cyue3NjttDeCdAn7XcPnVKNb2CxAg
 ```
 
 
@@ -561,7 +532,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/transaction/feerate/:currencyid
+localhost:7778/api/v1/transaction/feerate/:currencyid/:networkid
 ```
 
 ### Aunthefication header
@@ -574,7 +545,7 @@ localhost:7778/api/v1/transaction/feerate/:currencyid
 ##### Request
 
 ```
-localhost:7778/api/v1/transaction/feerate/0
+localhost:7778/api/v1/transaction/feerate/0/0
 ```
 
 
@@ -594,40 +565,7 @@ localhost:7778/api/v1/transaction/feerate/0
     }
 }
 ```
-_____
-# SEND RAW TRANSACTION
 
-### HTTP Request
-
-POST
-```
-localhost:7778/api/v1/transaction/send/:currencyid
-```
-### Request body
-
-| Parameter | Type |
-|:----------|:-----|
-| transaction | STRING |
-
-
-
-### Aunthefication header
-| Key | Value |
-|:----------|:-----|
-|Authorization|Bearer token|
-
-### Example
-
-##### Request
-
-```
-localhost:7778/api/v1/wallet
-```
-####REQUEST BODY
-```
-{
-	"transaction":"kek"
-}
 ```
 ##### Response
 
@@ -651,6 +589,7 @@ localhost:7778/api/v1/transaction/send
 | Parameter | Type |
 |:----------|:-----|
 | currencyid | INT |
+| networkid | INT |
 | payload | STRUCT |
 
 	Payload struct
@@ -681,6 +620,7 @@ localhost:7778/api/v1/wallet
 ```
 {
  "currencyid": 0,
+  "networkid" :0
  "payload": {
   "address": "kke",
   "addressindex": 1,
@@ -707,7 +647,7 @@ _____
 
 GET
 ```
-localhost:7778/api/v1/wallets/transactions/:currencyid/:walletindex/
+localhost:7778/api/v1/wallets/transactions/:currencyid/:networkid/:walletindex
 ```
 
 ### Aunthefication header
@@ -720,13 +660,12 @@ localhost:7778/api/v1/wallets/transactions/:currencyid/:walletindex/
 #### Request
 
 ```
-localhost:7778/api/v1/wallets/transactions/0/2
+localhost:7778/api/v1/wallets/transactions/0/0/0
 ```
 
 #### Response
 
 ```
-Alex Pro, [Jan 24, 2018, 1:01:12 PM]:
 ... { 
         address =         ( 
             mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ 
@@ -874,35 +813,251 @@ localhost:7778/server/config
 	"api": "0.01",
 	"donate": [
 		{
-			"Address": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
-			"OS": "android",
-			"Description": "standard",
-			"Currency": "BTC"
+			"FeatureCode": 10000,
+			"DonationAddress": "1FPv9f8EGRDNod7mSvJnUFonUioA3Pw5ng"
 		},
 		{
-			"Address": "mzNZBhim9XGy66FkdzrehHwdWNgbiTYXCQ",
-			"OS": "IOS",
-			"Description": "standard",
-			"Currency": "BTC"
+			"FeatureCode": 10100,
+			"DonationAddress": "1EyoGcD8sWzHikPPiJmzGiHyUyTHZzHtGU"
 		},
 		{
-			"Address": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa",
-			"OS": "IOS",
-			"Description": "standard",
-			"Currency": "ETH"
+			"FeatureCode": 10101,
+			"DonationAddress": "1Eo3U9PVSr3XyFhaH5sm1hWNpMmk1bCKQR"
 		},
 		{
-			"Address": "0x54f46318d8f83c28b719ccf01ab4628e1e8f65fa",
-			"OS": "IOS",
-			"Description": "standard",
-			"Currency": "ETH"
+			"FeatureCode": 10102,
+			"DonationAddress": "1LtLD3W2uqABssS1SZxeYi75xvpZpYFZ1B"
+		},
+		{
+			"FeatureCode": 10103,
+			"DonationAddress": "14REwuBJQTTEF8PNCF2vmKtanoK7u1NbHr"
+		},
+		{
+			"FeatureCode": 10104,
+			"DonationAddress": "1DVmNPZgSUmdsBd5cmYUMgvmFH7rmDzyRY"
+		},
+		{
+			"FeatureCode": 10105,
+			"DonationAddress": "17wvEWAqnY5qmitVzTR9DiV8jPz3GK8GD1"
+		},
+		{
+			"FeatureCode": 10106,
+			"DonationAddress": "12bfndjvvj6FeXPN29Q16zvFxYZRR9zxQ4"
+		},
+		{
+			"FeatureCode": 10107,
+			"DonationAddress": "1Fp9JeCdcrz9ankvbktXiiQNtb55ZcBN3t"
+		},
+		{
+			"FeatureCode": 10108,
+			"DonationAddress": "1MtBFKke5JUJHYhxEt1NLzNtyiJTPvM5oX"
+		},
+		{
+			"FeatureCode": 10109,
+			"DonationAddress": "18LUgSbx5ugbAUCJoHwoymtMgvwjh6qr9Y"
+		},
+		{
+			"FeatureCode": 10110,
+			"DonationAddress": "1Ctw3VrQUvSiSRQrrRMpaAEuoBiwZP6HnU"
+		},
+		{
+			"FeatureCode": 10111,
+			"DonationAddress": "14BaepJbbLb6Dwe2Xk8A2QTmon3txgcbZf"
+		},
+		{
+			"FeatureCode": 10200,
+			"DonationAddress": "1NsjWawSRS7vgTjkYgRDMfsmSkjbmbDsrg"
+		},
+		{
+			"FeatureCode": 10201,
+			"DonationAddress": "1ChaYAgqzBMiwFKHk52CJf7TKxHGKcScDy"
+		},
+		{
+			"FeatureCode": 10202,
+			"DonationAddress": "1KqPGUb8eT2uP1UAwRvNuk2b4UgxXa3Sc9"
+		},
+		{
+			"FeatureCode": 10203,
+			"DonationAddress": "1Gjk2tkBi42o9TAen9VEWWNoDkYf5L9qgC"
+		},
+		{
+			"FeatureCode": 10300,
+			"DonationAddress": "1PXWUeabhszE71ND4fTFA6s4CqihKf4QVd"
+		},
+		{
+			"FeatureCode": 10301,
+			"DonationAddress": "17Tnp8H6m3mqWExQD3gAX9HSYwvuMSLoWG"
+		},
+		{
+			"FeatureCode": 10302,
+			"DonationAddress": "1PzdBkuL9RjnLhSgAh4So5ZkpSjti6jjs9"
+		},
+		{
+			"FeatureCode": 10400,
+			"DonationAddress": "16Ys7ARTJNaw1DqikX5ufjJbo7kdG3jUXj"
+		},
+		{
+			"FeatureCode": 10401,
+			"DonationAddress": "16qEnyvofjqnRupPd8kARzsNbavauVHoSj"
+		},
+		{
+			"FeatureCode": 10402,
+			"DonationAddress": "198RLNrbvomzEe54T5zvfqibpM8BWMJqvh"
+		},
+		{
+			"FeatureCode": 10403,
+			"DonationAddress": "1D3nrQ1PoBjpCAvGqzBEQguYDTeuYi53yu"
+		},
+		{
+			"FeatureCode": 10404,
+			"DonationAddress": "19ui7qnsfk8x64b6sArBUs7Zag4fwdBZjR"
+		},
+		{
+			"FeatureCode": 10405,
+			"DonationAddress": "1MgNGDvasvnoyHLMLE5fivNKEzkNB7mxBp"
+		},
+		{
+			"FeatureCode": 10406,
+			"DonationAddress": "15oBGfmAUeUAhYrKpZuax5wXaFM5f5ziET"
+		},
+		{
+			"FeatureCode": 10407,
+			"DonationAddress": "1AqYfNpPP3QysShKkYWEFMJQ8oMhi5p7J2"
+		},
+		{
+			"FeatureCode": 10408,
+			"DonationAddress": "1Eqse35Q9E3a8e8meibBFUTp426ymTuusR"
+		},
+		{
+			"FeatureCode": 10409,
+			"DonationAddress": "164DrBqBmw4Xsj2Cbs2AQWiGGBoKDCvQF4"
+		},
+		{
+			"FeatureCode": 20000,
+			"DonationAddress": "1FPv9f8EGRDNod7mSvJnUFonUioA3Pw5ng"
+		},
+		{
+			"FeatureCode": 20100,
+			"DonationAddress": "1EyoGcD8sWzHikPPiJmzGiHyUyTHZzHtGU"
+		},
+		{
+			"FeatureCode": 20101,
+			"DonationAddress": "1Eo3U9PVSr3XyFhaH5sm1hWNpMmk1bCKQR"
+		},
+		{
+			"FeatureCode": 20102,
+			"DonationAddress": "1LtLD3W2uqABssS1SZxeYi75xvpZpYFZ1B"
+		},
+		{
+			"FeatureCode": 20103,
+			"DonationAddress": "14REwuBJQTTEF8PNCF2vmKtanoK7u1NbHr"
+		},
+		{
+			"FeatureCode": 20104,
+			"DonationAddress": "1DVmNPZgSUmdsBd5cmYUMgvmFH7rmDzyRY"
+		},
+		{
+			"FeatureCode": 20105,
+			"DonationAddress": "17wvEWAqnY5qmitVzTR9DiV8jPz3GK8GD1"
+		},
+		{
+			"FeatureCode": 20106,
+			"DonationAddress": "12bfndjvvj6FeXPN29Q16zvFxYZRR9zxQ4"
+		},
+		{
+			"FeatureCode": 20107,
+			"DonationAddress": "1Fp9JeCdcrz9ankvbktXiiQNtb55ZcBN3t"
+		},
+		{
+			"FeatureCode": 20108,
+			"DonationAddress": "1MtBFKke5JUJHYhxEt1NLzNtyiJTPvM5oX"
+		},
+		{
+			"FeatureCode": 20109,
+			"DonationAddress": "18LUgSbx5ugbAUCJoHwoymtMgvwjh6qr9Y"
+		},
+		{
+			"FeatureCode": 20110,
+			"DonationAddress": "1Ctw3VrQUvSiSRQrrRMpaAEuoBiwZP6HnU"
+		},
+		{
+			"FeatureCode": 20111,
+			"DonationAddress": "14BaepJbbLb6Dwe2Xk8A2QTmon3txgcbZf"
+		},
+		{
+			"FeatureCode": 20200,
+			"DonationAddress": "1NsjWawSRS7vgTjkYgRDMfsmSkjbmbDsrg"
+		},
+		{
+			"FeatureCode": 20201,
+			"DonationAddress": "1ChaYAgqzBMiwFKHk52CJf7TKxHGKcScDy"
+		},
+		{
+			"FeatureCode": 20202,
+			"DonationAddress": "1KqPGUb8eT2uP1UAwRvNuk2b4UgxXa3Sc9"
+		},
+		{
+			"FeatureCode": 20203,
+			"DonationAddress": "1Gjk2tkBi42o9TAen9VEWWNoDkYf5L9qgC"
+		},
+		{
+			"FeatureCode": 20300,
+			"DonationAddress": "1PXWUeabhszE71ND4fTFA6s4CqihKf4QVd"
+		},
+		{
+			"FeatureCode": 20301,
+			"DonationAddress": "17Tnp8H6m3mqWExQD3gAX9HSYwvuMSLoWG"
+		},
+		{
+			"FeatureCode": 20302,
+			"DonationAddress": "1PzdBkuL9RjnLhSgAh4So5ZkpSjti6jjs9"
+		},
+		{
+			"FeatureCode": 20400,
+			"DonationAddress": "16Ys7ARTJNaw1DqikX5ufjJbo7kdG3jUXj"
+		},
+		{
+			"FeatureCode": 20401,
+			"DonationAddress": "16qEnyvofjqnRupPd8kARzsNbavauVHoSj"
+		},
+		{
+			"FeatureCode": 20402,
+			"DonationAddress": "198RLNrbvomzEe54T5zvfqibpM8BWMJqvh"
+		},
+		{
+			"FeatureCode": 20403,
+			"DonationAddress": "1D3nrQ1PoBjpCAvGqzBEQguYDTeuYi53yu"
+		},
+		{
+			"FeatureCode": 20404,
+			"DonationAddress": "19ui7qnsfk8x64b6sArBUs7Zag4fwdBZjR"
+		},
+		{
+			"FeatureCode": 20405,
+			"DonationAddress": "1MgNGDvasvnoyHLMLE5fivNKEzkNB7mxBp"
+		},
+		{
+			"FeatureCode": 20406,
+			"DonationAddress": "15oBGfmAUeUAhYrKpZuax5wXaFM5f5ziET"
+		},
+		{
+			"FeatureCode": 20407,
+			"DonationAddress": "1AqYfNpPP3QysShKkYWEFMJQ8oMhi5p7J2"
+		},
+		{
+			"FeatureCode": 20408,
+			"DonationAddress": "1Eqse35Q9E3a8e8meibBFUTp426ymTuusR"
+		},
+		{
+			"FeatureCode": 20409,
+			"DonationAddress": "164DrBqBmw4Xsj2Cbs2AQWiGGBoKDCvQF4"
 		}
 	],
 	"ios": {
 		"hard": 1,
 		"soft": 18
 	},
-	"servertime": 1518700809,
+	"servertime": 1521627014,
 	"stockexchanges": {
 		"gdax": [
 			"eur_btc",
@@ -927,7 +1082,7 @@ ___
 
 DELETE
 ```
-localhost:7778/api/v1/wallet/:currencyid/:walletindex
+localhost:7778/api/v1/wallet/:currencyid/:networkid/:walletindex
 ```
 
 ### Example
@@ -935,7 +1090,7 @@ localhost:7778/api/v1/wallet/:currencyid/:walletindex
 #### Request
 
 ```
-localhost:7778/api/v1/wallet/0/0
+localhost:7778/api/v1/wallet/0/0/0
 ```
 
 
