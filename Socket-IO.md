@@ -42,7 +42,7 @@ For push notifications Multy uses Firebase Cloud Messaging.
 It is necessary to set `serverKey`in server config. When transaction for special user was done, back side is sending push notification to `btcTransactionUpdate-userID`.
 
 Is user registered in several devices, all devices gets `TransactionUpdate`.
-
+```
 {
 "score":           "1",
 "time":            "2:00AM",
@@ -53,5 +53,5 @@ Is user registered in several devices, all devices gets `TransactionUpdate`.
 "walletindex":     "2",
 "txid":            "0xTxID",
 }
-
+```
 An event of transaction is similar to `socketio` event.
