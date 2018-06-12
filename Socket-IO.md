@@ -10,7 +10,7 @@ Client must set next headers for creating a socketIO connection with server:
 * `jwtToken`: JWT token for user authentication
 
 ## Events
-Currently there is 2 event, which is represented by next JSON-object in `btcTransactionUpdate` event:
+Currently there is 2 event, which is represented by next JSON-object in `TransactionUpdate` event:
 ```
 {
    transactionType: "outcoming", // or "incoming"
@@ -39,8 +39,19 @@ Notice, that there are similar responces for this two events, but in `Poloniex` 
 # Firebase 
 
 For push notifications Multy uses Firebase Cloud Messaging. 
-It is necessary to set `serverKey` and `topicName` in server config. When transaction for special user was done, back side is sending push notification to `/topicName/userID`. Currently topicName is `btcTransactionUpdate`.
+It is necessary to set `serverKey`in server config. When transaction for special user was done, back side is sending push notification to `btcTransactionUpdate-userID`.
 
-Is user registered in several devices, all devices gets `btcTransactionUpdate`.
+Is user registered in several devices, all devices gets `TransactionUpdate`.
+
+{
+"score":           "1",
+"time":            "2:00AM",
+"amount":          "1000000",
+"transactionType": "1",
+"currencyid":      "60",
+"networkid":       "4",
+"walletindex":     "2",
+"txid":            "0xTxID",
+}
 
 An event of transaction is similar to `socketio` event.
