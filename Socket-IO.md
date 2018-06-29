@@ -1,9 +1,16 @@
+## Contents
+*  [Connection](Socket-IO#conn)
+*  [Socket events](Socket-IO#events)
+*  [Exchange service](Socket-IO#exchange)
+*  [Firebase](Socket-IO#firebase)
+
+<a name="conn"></a>
 ## Connection
 Client must set next headers for creating a socketIO connection with server:
 * `userID`: user identifier
 * `deviceType`: field, which identifies device type: it could be `Android` or `iOS`
 * `jwtToken`: JWT token for user authentication
-
+<a name="events"></a>
 ## Events
 Currently there is 2 event, which is represented by next JSON-object in `TransactionUpdate` event:
 ```
@@ -14,7 +21,7 @@ Currently there is 2 event, which is represented by next JSON-object in `Transac
    txid: "tx_id"
 }
 ```
-
+<a name="exchange"></a>
 ### Get exchange from Poloniex (endpoint `exchangePoloniex`) and Gdax (endpoint `exchangeGdax`)
 
 Response:
@@ -29,9 +36,9 @@ Response:
 }
 ```
 
-Notice, that there are similar responces for this two events, but in `Poloniex` case `ETHtoEUR` and `EURtoBTC` are always empty, because this exchange doesn't supports this rates. It is possible to ignore this fields.
-
-# Firebase 
+Notice, that there are similar responses for this two events, but in `Poloniex` case `ETH to EUR` and `EUR to BTC` are always empty, because this exchange doesn't supports this rates. It is possible to ignore this fields.
+<a name="firebase"></a>
+## Firebase 
 
 For push notifications Multy uses Firebase Cloud Messaging. 
 It is necessary to set `serverKey`in server config. When transaction for special user was done, back side is sending push notification to `btcTransactionUpdate-userID`.
