@@ -20,3 +20,4 @@ Welcome to the Multy-back wiki.
   *  [Socket events](Socket-IO#events)
   *  [Exchange service](Socket-IO#exchange)
   *  [Firebase](Socket-IO#firebase)
+- [Rest API](Rest-API)
