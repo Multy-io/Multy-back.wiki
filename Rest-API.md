@@ -498,7 +498,7 @@ curl --request GET \
 
 `Response:`
 Bitcoin wallet:
-{
+```{
 	"code": 200,
 	"message": "OK",
 	"wallet": {
@@ -556,11 +556,11 @@ Bitcoin wallet:
 			}
 		]
 	}
-}
+}```
 
 
 Ethereum wallet:
-{
+```{
 	"code": 200,
 	"message": "OK",
 	"wallet": {
@@ -582,6 +582,6 @@ Ethereum wallet:
 			}
 		]
 	}
-}
+}```
 
 ## Sample
