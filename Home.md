@@ -15,3 +15,8 @@ Welcome to the Multy-back wiki.
   *  [Machine characheristics](Server-configuration#chars)
   *  [Installing dependencies](Server-configuration#deps)
   *  [Nginx configuration](Local-Environment#nginx)
+- [Socket IO](Socket-IO)
+  *  [Connection](Socket-IO#conn)
+  *  [Socket events](Socket-IO#events)
+  *  [Exchange service](Socket-IO#exchange)
+  *  [Firebase](Socket-IO#firebase)
