@@ -82,7 +82,7 @@ client_body_timeout   TIME;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header Host $host;
         proxy_set_header Authorization $http_authorization;
-        proxy_pass http://your_host_ip;
+        proxy_pass http://your_host_ip:ws_port;
    }
 
    location / {
@@ -93,7 +93,7 @@ client_body_timeout   TIME;
         proxy_http_version 1.1;
         proxy_pass_request_headers on;
         proxy_set_header Connection "keep-alive";
-	    proxy_store off;
-	    proxy_pass http://your_host_ip;
+	proxy_store off;
+	proxy_pass http://your_host_ip:rest_port;
     }
 ```
