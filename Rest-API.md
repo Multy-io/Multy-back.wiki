@@ -1,5 +1,5 @@
 
-#Authentification
+## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
 `Request:`
