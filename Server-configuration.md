@@ -8,10 +8,10 @@
 
 We're using Ubuntu 16.04 xenial. 
 
-Processor: Intel(R) Xeon(R) CPU E5-1650 v2 @ 3.50GHz
-RAM: 128 GB
-SSD: 220 GB
-HDD: 2 TB
+Processor: Intel(R) Xeon(R) CPU E5-1650 v2 @ 3.50GHz <br>
+RAM: 128 GB <br>
+SSD: 220 GB <br>
+HDD: 2 TB <br>
 
 Back and its dependencies are stored on ssd, nodes are on hdd.
 
@@ -48,7 +48,7 @@ Here're things you should add to your configs:
 
 `nginx.conf`:
 ```
-proxy_connect_timeout TIME;exit
+proxy_connect_timeout TIME;
 proxy_connect_timeout TIME;   
 proxy_send_timeout    TIME;   
 proxy_read_timeout    TIME;   
