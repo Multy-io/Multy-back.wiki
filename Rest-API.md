@@ -588,4 +588,27 @@ Ethereum wallet:
 }
 ```
 
-## Sample
+## Change wallet name
+
+This method rename selected wallet.
+`Request:`
+```bash
+curl --request POST \
+  --url http://test.multy.io/api/v1/wallet/name \
+  --header 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MjMzNTQxODEsImlkIjoiamtiZ20iLCJvcmlnX2lhdCI6MTUyMzM1MDU4MX0.bmez0kNzvS9dMWOS2I1P9pCPoZ4_msDK7R8xpjE0z6M' \
+  --header 'content-type: application/json' \
+  --data '{
+	"walletname": "sample",
+	"currencyID": 0,
+	"walletIndex": 0,
+	"networkId": 0
+}'
+```
+
+`Response:`
+```
+{
+	"code": 200,
+	"message": "OK"
+}
+```
