@@ -498,10 +498,94 @@ curl --request GET \
 
 `Response:`
 Bitcoin wallet:
-
+```
+{
+	"code": 200,
+	"message": "OK",
+	"wallet": {
+		"currencyid": 0,
+		"walletindex": 0,
+		"networkid": 0,
+		"walletname": "leshhhhha",
+		"lastactiontime": 1517322474,
+		"dateofcreation": 1517320476,
+		"addresses": [
+			{
+				"lastActionTime": 1517320476,
+				"address": "miGR2q7nSFawjifK5vhixSAeHoH2Do5yKu",
+				"addressindex": 0,
+				"amount": 130000000,
+				"spendableoutputs": [
+					{
+						"txid": "01d47c5995f9f0ea5f9f8e2a99be2c5c0f0ab7d18af899261ac136059b33e09d",
+						"txoutid": 0,
+						"txoutamount": 130000000,
+						"txoutscript": "76a9141e287510abb23911b17dcf0a55e2aa84966231b988ac",
+						"address": "miGR2q7nSFawjifK5vhixSAeHoH2Do5yKu",
+						"userid": "2bPz7hrZ1wAMUASVQMq1iMPTA5tvqjrsVcf4rGpSWyJ619YYzG",
+						"walletindex": 0,
+						"addressindex": 0,
+						"txstatus": 2,
+						"stockexchangerate": [
+							{
+								"exchanges": {
+									"eur_btc": 0,
+									"usd_btc": 0.00009417854283537195,
+									"eth_btc": 0.10689699649810791,
+									"eth_usd": 1135.949951171875,
+									"eth_eur": 0,
+									"btc_usd": 10618.1298828125
+								},
+								"timestamp": 1517320472,
+								"stock_exchange": "Poloniex"
+							},
+							{
+								"exchanges": {
+									"eur_btc": 0.00011664759372189893,
+									"usd_btc": 0.00009510187277319754,
+									"eth_btc": 0.10696999728679657,
+									"eth_usd": 1125,
+									"eth_eur": 913.8499755859375,
+									"btc_usd": 10515.0400390625
+								},
+								"timestamp": 1517320472,
+								"stock_exchange": "Gdax"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
+```
 
 
 Ethereum wallet:
-
+```
+{
+	"code": 200,
+	"message": "OK",
+	"wallet": {
+		"currencyid": 60,
+		"networkid": 0,
+		"walletindex": 0,
+		"walletname": "mY awesome Ethereum wallet",
+		"lastactiontime": 1234553,
+		"dateofcreation": 12312312,
+		"nonce": 1,
+		"balance": 123456789123456780,
+		"pending": "true",
+		"addresses": [
+			{
+				"lastActionTime": 1517320476,
+				"address": "0xMiGR2q7nSFawjifK5vhixSAeHoH2Do5yKu",
+				"addressindex": 0,
+				"amount": 123456789012345680
+			}
+		]
+	}
+}
+```
 
 ## Sample
