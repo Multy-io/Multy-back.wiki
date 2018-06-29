@@ -14,4 +14,4 @@ Welcome to the Multy-back wiki.
 - [Server Configuration](Server-Configuration)
   *  [Machine characheristics](Server-configuration#chars)
   *  [Installing dependencies](Server-configuration#deps)
-  *  [Nginx configuration](Local-Environment#nginx
+  *  [Nginx configuration](Local-Environment#nginx)
