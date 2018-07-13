@@ -137,6 +137,22 @@ curl --request POST \
 	"walletIndex": 0,
 	"walletName": "kek"
 }'
+
+# create multisig
+  --data '{
+	"currencyID": 60,
+	"networkID": 4,
+	"address": "sample",
+	"addressIndex": 0,
+	"walletIndex": 0,
+	"walletName": "kek",
+	"multisig":{
+		"ismultisig": true,
+		"confirmations": 3,
+		"invitecode": "kek-string",
+		"ownerscount":4
+	}
+}'
 ```
 
 `Response:`
