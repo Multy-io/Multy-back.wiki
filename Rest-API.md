@@ -146,11 +146,11 @@ curl --request POST \
 	"addressIndex": 0,
 	"walletIndex": 0,
 	"walletName": "kek",
-	"multisig":{
-		"ismultisig": true,
-		"confirmations": 3,
-		"invitecode": "kek-string",
-		"ownerscount":4
+	"multisig": {
+		"isMultisig": true,
+		"signaturesRequired": 3,
+		"ownersCount": 4,
+		"inviteCode": "kek-string"
 	}
 }'
 ```
