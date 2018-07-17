@@ -1,3 +1,4 @@
+
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -57,3 +58,131 @@ Is user registered in several devices, all devices gets `TransactionUpdate`.
 }
 ```
 An event of transaction is similar to `socketio` event.
+
+## Messaging
+
+For multisig interaction we use ws messaging over socketio
+
+Base message is looks like :
+
+```
+{  
+"type":"join:multisig",  // it's kinda signature method eg: join:multisig.
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, // time unix 
+"status":0,  
+"payload":{}, // any    
+}
+```
+`Types: `
+
+"type": **"join:multisig"** can everyone who have an invite code 
+
+"type":**"leave:multisig"** can only who already invited 
+
+"type":**"delete:multisig"** only creator can 
+
+"type":**"kik:multisig"** only creator can 
+
+
+`Payload: `
+```
+{  
+"userid":"userid",  
+"address":"0xAddress",  
+"invitecode":"kek",  
+"addresstokik":"0xAddressToKik", //omitempty
+"walletindex":0,  
+"currencyid":60,  
+"networkid":1  
+}
+```
+
+ Userid related updates and responses from server will goes to: 
+ `msgRecieve  =  "message:recieve:userid"`
+
+e.g.: 
+`join:multisig`
+1. Joiner 
+```
+{  
+"type":"ok:multisig",
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":"join:multisig:ok"  
+}
+```
+2. Members if online 
+```
+{  
+"type":"update:multisig",  
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490,  
+"payload":{  
+"CurrencyID":0,  
+"NetworkID":0,  
+"Confirmations":0,  
+"WalletName":"",  
+"FactoryAddress":"",  
+"ContractAddress":"",  
+"TxOfCreation":"",  
+"LastActionTime":0,  
+"DateOfCreation":0,  
+"Owners":[  
+{  
+"UserID":"",  
+"Address":"",  
+"Associated":false,  
+"Creator":false,  
+"WalletIndex":0,  
+"AddressIndex":0  
+}  
+],  
+"DeployStatus":false,  
+"Status":"",  
+"InviteCode":"",  
+"OwnersCount":0  
+}  
+}
+```
+
+`leave:multisig` && `kik:multisig`
+1. Reqester 
+```
+{  
+"type":"ok:multisig",
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":"leave:multisig:ok"  || "kik:multisig:ok" 
+}
+```
+2. Members if online 
+
+same as `join:multisig`
+
+
+`delete:multisig`
+
+1. Reqester 
+```
+{  
+"type":"ok:multisig",
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":"delete:multisig:ok"
+}
+```
+2. Members if online 
+
+{  
+"type":"deleted:multisig",
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":"invitecode"
+}
