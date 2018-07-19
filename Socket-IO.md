@@ -1,4 +1,5 @@
 
+
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -83,7 +84,7 @@ Base message is looks like :
 
 "type":**"delete:multisig"** only creator can 
 
-"type":**"kik:multisig"** only creator can 
+"type":**":multisig"** only creator can 
 
 
 `Payload: `
@@ -92,7 +93,7 @@ Base message is looks like :
 "userid":"userid",  
 "address":"0xAddress",  
 "invitecode":"kek",  
-"addresstokik":"0xAddressToKik", //omitempty
+"addressto":"0xAddressTo", //omitempty
 "walletindex":0,  
 "currencyid":60,  
 "networkid":1  
@@ -144,7 +145,7 @@ e.g.:
 
 ```
 
-`leave:multisig` && `kik:multisig`
+`leave:multisig` && `:multisig`
 1. Reqester 
 ```
 {  
@@ -152,7 +153,7 @@ e.g.:
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
-"payload":"leave:multisig:ok"  || "kik:multisig:ok" 
+"payload":"leave:multisig:ok"  || ":multisig:ok" 
 }
 ```
 2. Members if online 
