@@ -126,7 +126,7 @@ e.g.:
     "txOfCreation":"",
     "lastActionTime":0,
     "dateOfCreation":0,
-    "Owners":[  
+    "owners":[  
         {  
             "userID":"",
             "address":"",
