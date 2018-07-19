@@ -117,36 +117,31 @@ e.g.:
 2. Members if online 
 ```
 {  
-"type":"update:multisig",  
-"from":"multy",  
-"to":"ur userid",  
-"date":1531820490,  
-"payload":{  
-"CurrencyID":0,  
-"NetworkID":0,  
-"Confirmations":0,  
-"WalletName":"",  
-"FactoryAddress":"",  
-"ContractAddress":"",  
-"TxOfCreation":"",  
-"LastActionTime":0,  
-"DateOfCreation":0,  
-"Owners":[  
-{  
-"UserID":"",  
-"Address":"",  
-"Associated":false,  
-"Creator":false,  
-"WalletIndex":0,  
-"AddressIndex":0  
-}  
-],  
-"DeployStatus":false,  
-"Status":"",  
-"InviteCode":"",  
-"OwnersCount":0  
-}  
+    "currencyid":0,
+    "networkid":0,
+    "confirmations":0,
+    "walletName":"",
+    "factoryAddress":"",
+    "contractAddress":"",
+    "txOfCreation":"",
+    "lastActionTime":0,
+    "dateOfCreation":0,
+    "Owners":[  
+        {  
+            "userID":"",
+            "address":"",
+            "associated":false,
+            "creator":false,
+            "walletIndex":0,
+            "addressIndex":0
+        }
+    ],
+    "deployStatus":false,
+    "status":"",
+    "inviteCode":"",
+    "ownersCount":0
 }
+
 ```
 
 `leave:multisig` && `kik:multisig`
