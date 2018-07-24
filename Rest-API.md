@@ -1,5 +1,6 @@
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -1152,21 +1153,29 @@ curl --request GET \
 				}
 			]
 		},
-		{
-			"currencyid": 0,
-			"walletindex": 2,
-			"walletname": "kek",
-			"lastactiontime": 1517322480,
-			"dateofcreation": 1517322480,
+			{
+			"currencyid": 60,
+			"networkid": 4,
+			"walletindex": 0,
+			"walletname": "й",
+			"lastactiontime": 1532424090,
+			"dateofcreation": 1532423777151432600,
+			"nonce": 3,
+			"pendingbalance": "10000000000000000",
+			"balance": "20000000000000000",
 			"addresses": [
 				{
-					"lastActionTime": 1517322480,
-					"address": "miiu7vfVGHF273MwJYyu4VEsvqPn7BhYsx",
+					"lastactiontime": 1532424090,
+					"address": "0xca7621dacec053e164005234695b2193a1f8b71b",
 					"addressindex": 0,
-					"amount": 0,
-					"spendableoutputs": []
+					"amount": "20000000000000000"
 				}
-			]
+			],
+			"pendingtransactions": {
+				"In": 0,
+				"Out": 1
+			},
+			"pending": false
 		}
 	]
 }
@@ -1271,6 +1280,10 @@ Ethereum wallet:
 				"amount": 123456789012345680
 			}
 		]
+		"pendingtransactions": {
+				"In": 0,
+				"Out": 1
+		},
 	}
 }
 
