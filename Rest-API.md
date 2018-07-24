@@ -1172,8 +1172,8 @@ curl --request GET \
 				}
 			],
 			"pendingtransactions": {
-				"In": 0,
-				"Out": 1
+				"in": 0,
+				"out": 1
 			},
 			"pending": false
 		}
@@ -1281,8 +1281,8 @@ Ethereum wallet:
 			}
 		]
 		"pendingtransactions": {
-				"In": 0,
-				"Out": 1
+				"in": 0,
+				"out": 1
 		},
 	}
 }
