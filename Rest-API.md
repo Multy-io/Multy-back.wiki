@@ -1171,10 +1171,8 @@ curl --request GET \
 					"amount": "20000000000000000"
 				}
 			],
-			"pendingtransactions": {
-				"in": 0,
-				"out": 1
-			},
+			"in": 0,
+			"out": 1,
 			"pending": false
 		}
 	]
@@ -1279,11 +1277,9 @@ Ethereum wallet:
 				"addressindex": 0,
 				"amount": 123456789012345680
 			}
-		]
-		"pendingtransactions": {
-				"in": 0,
-				"out": 1
-		},
+		],
+		"in": 0,
+		"out": 1,
 	}
 }
 
