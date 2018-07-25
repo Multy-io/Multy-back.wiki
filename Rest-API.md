@@ -1,6 +1,7 @@
 
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -156,11 +157,43 @@ curl --request POST \
 }'
 ```
 
-`Response:`
+`Response for wallet :`
 ```
 {
 	"code": 200,
 	"message": "OK"
+}
+```
+`Response for multisig :`
+```
+{
+	"code": 200,
+	"message": {
+		"currencyid": 60,
+		"networkid": 4,
+		"confirmations": 3,
+		"walletName": "kek1",
+		"factoryAddress": "",
+		"contractAddress": "",
+		"txOfCreation": "",
+		"lastActionTime": 1532533997,
+		"dateOfCreation": 1532533997,
+		"owners": [
+			{
+				"userid": "00e2e88d2f827919d9c7ac7bb9d551e10fa88c5a260a835f50174362c48121caf5",
+				"address": "0x0",
+				"associated": true,
+				"creator": true,
+				"walletIndex": 0,
+				"addressIndex": 0
+			}
+		],
+		"deployStatus": false,
+		"status": "ok",
+		"inviteCode": "kek-string1",
+		"ownersCount": 4
+	},
+	"time": 1532533997
 }
 ```
 
