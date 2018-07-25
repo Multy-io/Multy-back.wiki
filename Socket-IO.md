@@ -1,5 +1,6 @@
 
 
+
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -80,11 +81,13 @@ Base message is looks like :
 
 "type": **"join:multisig"** can everyone who have an invite code 
 
-"type":**"leave:multisig"** can only who already invited 
+"type":**"check:multisig"** can everyone who have an invite code 
+
+"type":**"leave:multisig"** can only who already have invited 
 
 "type":**"delete:multisig"** only creator can 
 
-"type":**":multisig"** only creator can 
+"type":**"kick:multisig"** only creator can 
 
 
 `Payload: `
@@ -174,7 +177,7 @@ same as `join:multisig`
 }
 ```
 2. Members if online 
-
+```
 {  
 "type":"deleted:multisig",
 "from":"multy",  
@@ -182,3 +185,21 @@ same as `join:multisig`
 "date":1531820490, 
 "payload":"invitecode"
 }
+```
+
+`check:multisig`:
+
+1. Reqester 
+```
+{  
+"type":"invitecode:info",
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":{
+	currencyid:60,
+	networkid:4,
+	exists: true,
+}
+}
+```
