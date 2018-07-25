@@ -497,7 +497,7 @@ curl --request GET \
 ## Getting selected wallet verbose
 
 This method accepts 3 parameters `/:walletindex/verbose/:currencyid/:networkid` 
-or  `/:contractaddress/verbose/:currencyid/:networkid`. It returns all the data of wallet.
+or  `/:invitecode/verbose/:currencyid/:networkid`. It returns all the data of wallet.
 
 `Request:`
 ```bash
