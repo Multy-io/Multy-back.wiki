@@ -3,6 +3,7 @@
 
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -682,6 +683,19 @@ Ethereum multisig:
 		}
 	]
 }
+```
+
+Deploy statuses :
+```
+MultisigStatusWaitingForJoin  =  1
+
+MultisigStatusAllJoined  =  2
+
+MultisigStatusDeployPending  =  3
+
+MultisigStatusRejected  =  4
+
+MultisigStatusDeployed  =  5
 ```
 
 ## Change wallet name
