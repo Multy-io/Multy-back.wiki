@@ -2,6 +2,7 @@
 
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -188,7 +189,7 @@ curl --request POST \
 				"addressIndex": 0
 			}
 		],
-		"deployStatus": false,
+		"deployStatus": 1,
 		"status": "ok",
 		"inviteCode": "kek-string1",
 		"ownersCount": 4
