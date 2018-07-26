@@ -1,6 +1,7 @@
 
 
 
+
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -69,7 +70,7 @@ Base message is looks like :
 
 ```
 {  
-"type":"join:multisig",  // it's kinda signature method eg: join:multisig.
+"type":1,  // it's kinda signature method eg: join:multisig.
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, // time unix 
@@ -79,15 +80,15 @@ Base message is looks like :
 ```
 `Types: `
 
-"type": **"join:multisig"** can everyone who have an invite code 
+"type": **join multisig = 1** can everyone who have an invite code 
 
-"type":**"check:multisig"** can everyone who have an invite code 
+"type":**leave multisig = 2** can only who already have invited 
 
-"type":**"leave:multisig"** can only who already have invited 
+"type":**delete multisig = 3** only creator can delete
 
-"type":**"delete:multisig"** only creator can 
+"type":**kick multisig = 4** only creator can kick
 
-"type":**"kick:multisig"** only creator can 
+"type":**check multisig = 5** can everyone who have an invite code  
 
 
 `Payload: `
@@ -111,7 +112,7 @@ e.g.:
 1. Joiner 
 ```
 {  
-"type":"ok:multisig",
+"type":1,
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
@@ -140,7 +141,7 @@ e.g.:
             "addressIndex":0
         }
     ],
-    "deployStatus":false,
+    "deployStatus":1,
     "status":"",
     "inviteCode":"",
     "ownersCount":0
@@ -152,7 +153,7 @@ e.g.:
 1. Reqester 
 ```
 {  
-"type":"ok:multisig",
+"type":2,
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
@@ -169,7 +170,7 @@ same as `join:multisig`
 1. Reqester 
 ```
 {  
-"type":"ok:multisig",
+"type":2,
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
@@ -179,7 +180,7 @@ same as `join:multisig`
 2. Members if online 
 ```
 {  
-"type":"deleted:multisig",
+"type":3,
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
@@ -192,7 +193,7 @@ same as `join:multisig`
 1. Reqester 
 ```
 {  
-"type":"invitecode:info",
+"type":5,
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
