@@ -2,6 +2,7 @@
 
 
 
+
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -26,7 +27,8 @@ Currently there is 2 event, which is represented by next JSON-object in `Transac
 }
 ```
 <a name="exchange"></a>
-### Get exchange from Poloniex (endpoint `exchangePoloniex`) and Gdax (endpoint `exchangeGdax`)
+### Get exchange from Poloniex (endpoint `exchangePoloniex`) and Gdax (endpoint `exchangeGdax`) and Bitfinex (endpoint `exchangeBitfinex`)
+
 
 Response:
 ```
@@ -37,6 +39,7 @@ Response:
 "ETHtoUSD":1182.2099609375,
 "ETHtoEUR":0,
 "BTCtoUSD":13479.240234375
+"EOStoUSD":7.440423
 }
 ```
 
