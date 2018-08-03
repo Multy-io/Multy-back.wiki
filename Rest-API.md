@@ -1392,7 +1392,7 @@ Bitcoin wallet:
 ```
 
 ## GET `/account/:currencyid/:networkid/key/:public_key`
-Получить список аккаунтов по *публичному* ключу
+get list of accounts by public key
 ### Response
 #### Good
 ```json
@@ -1413,8 +1413,7 @@ Bitcoin wallet:
 ```
 
 ## GET `/account/:currencyid/:networkid/price/ram/:ram`
-Получить цену за определённое количество RAM, выраженную в EOS'ах
-*Note: cpu & net цены изначально в EOS'ах* 
+Get ram price in eos
 ### Response
 ```json
 {
@@ -1424,7 +1423,7 @@ Bitcoin wallet:
 }
 ```
 ## GET `/account/:currencyid/:networkid/name/:name`
-Проверить что аккаун (не)существует, если существует - получить его публичный owner ключ
+Check existence of account get public owner key
 ### Response
 ```json
 {
@@ -1438,7 +1437,7 @@ Bitcoin wallet:
 ```
 
 ## POST `/account/:currencyid/:networkid`
-Создать аккаунт, добавить в wallet
+Create account ,add to wallet
 ### Request
 ```json
 
