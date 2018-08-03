@@ -4,6 +4,7 @@
 
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -1360,5 +1361,32 @@ curl --request POST \
 {
 	"code": 200,
 	"message": "OK"
+}
+```
+
+
+## Getting Eos chain info
+
+This method accepts 3 parameters `/api/v1/chain/:currencyid/:networkid/info`. It returns all the data of wallet.
+
+`Request:`
+```bash
+curl --request GET \
+  --url http://test.multy.io/api/v1/chain/194/1/info \
+  --header 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MzMyOTM2MTYsImlkIjoiMDA3NGViMDU3YTZiMDA5NjhhMTk3MWY3YjQyZDkwYTc3NjA0MjYwYTg3Njk3YzhhMWYyOWExMmY1YzlkNDRiMDdhIiwib3JpZ19pYXQiOjE1MzMyOTAwMTZ9.Yo-aVRZmjxByTzFCSI8nlHep5pyRUvdxENGv77WyWHk' \
+  --header 'content-type: application/json'
+```
+
+`Response:`
+Bitcoin wallet:
+```bash
+{
+	"code": 200,
+	"message": "OK,
+	"state": {
+		"chainTime": "2018-08-03T09:55:21Z",
+		"refBlockPrefix": 174407561,
+		"blockNumber": 8050818
+	}
 }
 ```
