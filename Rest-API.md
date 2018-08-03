@@ -1390,3 +1390,74 @@ Bitcoin wallet:
 	}
 }
 ```
+
+# New endpoints
+
+## GET `/account/:currencyid/:networkid/key/:public_key`
+Получить список аккаунтов по *публичному* ключу
+### Response
+#### Good
+```json
+{
+  "code": 200,
+  "account_names": [
+    "vasya",
+    "petya"
+  ]
+}
+```
+#### Bad
+```json
+{
+  "code": 500,
+  "message": "something went wrong :("
+}
+```
+
+## GET `/account/:currencyid/:networkid/price/ram/:ram`
+Получить цену за определённое количество RAM, выраженную в EOS'ах
+*Note: cpu & net цены изначально в EOS'ах* 
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "price": 213.2344
+}
+```
+## GET `/account/:currencyid/:networkid/name/:name`
+Проверить что аккаун (не)существует, если существует - получить его публичный owner ключ
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "account": {
+    "exist": true,
+    "public_key": "EOSTOPSECRETKEY"
+  }
+}
+```
+
+## POST `/account/:currencyid/:networkid`
+Создать аккаунт, добавить в wallet
+### Request
+```json
+
+{
+  "name": "vovapi",
+  "active_key": "EOSPUBLICKEY",
+  "owner_key": "EOSPIBLICKEY",
+  "ram": 123,
+  "cpu": 123.4567,
+  "net": 123.4567,
+  "currencyID": 194,
+  "networkID": 1,
+  "address": "vovapi",
+  "addressIndex": 1337,
+  "walletIndex": 1337,
+  "walletName": "pls dont kill me"
+}
+
+
+```
