@@ -1391,8 +1391,6 @@ Bitcoin wallet:
 }
 ```
 
-# New endpoints
-
 ## GET `/account/:currencyid/:networkid/key/:public_key`
 Получить список аккаунтов по *публичному* ключу
 ### Response
