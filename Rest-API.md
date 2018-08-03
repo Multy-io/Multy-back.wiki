@@ -1399,8 +1399,8 @@ get list of accounts by public key
 {
   "code": 200,
   "account_names": [
-    "vasya",
-    "petya"
+    "kek1",
+    "kek2"
   ]
 }
 ```
@@ -1453,7 +1453,7 @@ Create account ,add to wallet
   "address": "vovapi",
   "addressIndex": 1337,
   "walletIndex": 1337,
-  "walletName": "pls dont kill me"
+  "walletName": "kek"
 }
 
 
