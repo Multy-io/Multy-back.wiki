@@ -30,7 +30,9 @@ It returns server configuration.
 
 `Request:`
 ```bash
-
+curl --request GET \
+  --url http://localhost:6778/api/v1/wallets/transactions/60/4/0xb415609520344e82f370f00f55e61cc1e79a66bb \
+  --header 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MzU2MjYzODUsImlkIjoiMDBlMmU4OGQyZjgyNzkxOWQ5YzdhYzdiYjlkNTUxZTEwZmE4OGM1YTI2MGE4MzVmNTAxNzQzNjJjNDgxMjFjYWY1Iiwib3JpZ19pYXQiOjE1MzU2MjI3ODV9.nnYyMPI9e09OoidhKq2aHgU9KgbMKKgwHJCsNnOox9Y'
 ```
 
 `Response:`
