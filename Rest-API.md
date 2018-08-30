@@ -1,10 +1,4 @@
 
-
-
-
-
-
-
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -27,6 +21,160 @@ curl --request POST \
 {  
    "expire": "2018-06-29T14:05:46+02:00",
    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MzAyNzM5NDYsImlkIjoic2FtcGxlIiwib3JpZ19pYXQiOjE1MzAyNzAzNDZ9.YJbzQzHhMxRX64Z3w9QXqG0QHgZT2KORROS-pobQGyw"
+}
+```
+
+## Getting transaction history
+
+It returns server configuration.
+
+`Request:`
+```bash
+
+```
+
+`Response:`
+**incoming tx** 
+```
+{
+	"code": 200,
+	"history": [
+		{
+			"txhash": "0xd57e8bb32d52678bf86badcd97b6793c745e4b363e18ff93827b0bd106b09e84",
+			"from": "0xfad9edb6094fc4909c6f1b236ca4dd77c1165f53",
+			"to": "0xb415609520344e82f370f00f55e61cc1e79a66bb",
+			"txoutamount": "300000000000000000",
+			"input": "0x",
+			"gasprice": 7000000000,
+			"gaslimit": 33771,
+			"nonce": 207,
+			"txstatus": 2,
+			"blocktime": 1535622506,
+			"mempooltime": 1535622497,
+			"blockheight": 2903485,
+			"confirmations": 20,
+			"contract": "0xb415609520344e82f370f00f55e61cc1e79a66bb",
+			"methodinvoked": "0x",
+			"invocationstatus": true,
+			"owners": [
+				{
+					"address": "0xfad9edb6094fc4909c6f1b236ca4dd77c1165f53",
+					"confirmationtx": "",
+					"confirmed": false,
+					"seen": false,
+					"confirmationTime": 0,
+					"seenTime": 0
+				},
+				{
+					"address": "0xe684455c0d1320464b9996e6b47d4beb9b2723f9",
+					"confirmationtx": "",
+					"confirmed": false,
+					"seen": false,
+					"confirmationTime": 0,
+					"seenTime": 0
+				}
+			],
+			"stockexchangerate": [
+				{
+					"exchanges": {
+						"eur_btc": 0,
+						"usd_btc": 0.00014443019888771822,
+						"eth_btc": 0.040157999843358994,
+						"eth_usd": 277.739990234375,
+						"eth_eur": 0,
+						"btc_usd": 6923.759765625
+					},
+					"timestamp": 1535622497,
+					"stock_exchange": "Poloniex"
+				},
+				{
+					"exchanges": {
+						"eur_btc": 0.00016911259240603538,
+						"usd_btc": 0.00014466190506732006,
+						"eth_btc": 0.040150001645088196,
+						"eth_usd": 277.94000244140625,
+						"eth_eur": 238.02000427246094,
+						"btc_usd": 6912.669921875
+					},
+					"timestamp": 1535622497,
+					"stock_exchange": "Gdax"
+				}
+			]
+		}
+	],
+	"message": "OK"
+}
+```
+**payment request** 
+```
+{
+	"code": 200,
+	"history": [
+		{
+			"txhash": "0x6932ceb1d3c7a14dd751ae392c080b4e48f0b6ca5835b8508e547eb8f07cafa9",
+			"from": "0xe684455c0d1320464b9996e6b47d4beb9b2723f9",
+			"to": "0xb415609520344e82f370f00f55e61cc1e79a66bb",
+			"txoutamount": "3300000000000000",
+			"input": "0xc64274740000000000000000000000008c473062eca633f47c4f9a5666f18f435f4bb221000000000000000000000000000000000000000000000000000bb9551fc2400000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+			"gasprice": 7000000000,
+			"gaslimit": 139910,
+			"nonce": 90,
+			"txstatus": 2,
+			"blocktime": 1535623452,
+			"mempooltime": 1535623452,
+			"blockheight": 2903548,
+			"confirmations": 5,
+			"contract": "0xb415609520344e82f370f00f55e61cc1e79a66bb",
+			"methodinvoked": "0xc6427474",
+			"invocationstatus": true,
+			"return": "0000000000000000000000000000000000000000000000000000000000000000",
+			"owners": [
+				{
+					"address": "0xfad9edb6094fc4909c6f1b236ca4dd77c1165f53",
+					"confirmationtx": "",
+					"confirmed": false,
+					"seen": false,
+					"confirmationTime": 0,
+					"seenTime": 0
+				},
+				{
+					"address": "0xe684455c0d1320464b9996e6b47d4beb9b2723f9",
+					"confirmationtx": "0x6932ceb1d3c7a14dd751ae392c080b4e48f0b6ca5835b8508e547eb8f07cafa9",
+					"confirmed": true,
+					"seen": true,
+					"confirmationTime": 1535623453,
+					"seenTime": 1535623453
+				}
+			],
+			"stockexchangerate": [
+				{
+					"exchanges": {
+						"eur_btc": 0,
+						"usd_btc": 0.00014435201592383177,
+						"eth_btc": 0.040265001356601715,
+						"eth_usd": 279.0199890136719,
+						"eth_eur": 0,
+						"btc_usd": 6927.509765625
+					},
+					"timestamp": 1535623447,
+					"stock_exchange": "Poloniex"
+				},
+				{
+					"exchanges": {
+						"eur_btc": 0.00016909029421711193,
+						"usd_btc": 0.00014450867052023122,
+						"eth_btc": 0.040300000458955765,
+						"eth_usd": 278.8900146484375,
+						"eth_eur": 238.94000244140625,
+						"btc_usd": 6920
+					},
+					"timestamp": 1535623447,
+					"stock_exchange": "Gdax"
+				}
+			]
+		}
+	],
+	"message": "OK"
 }
 ```
 
