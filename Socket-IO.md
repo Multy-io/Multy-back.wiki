@@ -240,3 +240,40 @@ same as `join:multisig`
 "payload":"declined"
 }
 ```
+---
+**Notifications**
+
+`message:recieve:userid`:
+
+notify on deploy ms
+{  
+"type":8,
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":{  
+    "currencyid":0,
+    "networkid":0,
+    "confirmations":0,
+    "walletName":"",
+    "factoryAddress":"",
+    "contractAddress":"",
+    "txOfCreation":"",
+    "lastActionTime":0,
+    "dateOfCreation":0,
+    "owners":[  
+        {  
+            "userID":"",
+            "address":"",
+            "associated":false,
+            "creator":false,
+            "walletIndex":0,
+            "addressIndex":0
+        }
+    ],
+    "deployStatus":1,
+    "status":"",
+    "inviteCode":"",
+    "ownersCount":0
+}
+}
