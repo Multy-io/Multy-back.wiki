@@ -224,11 +224,7 @@ same as `join:multisig`
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
-"payload":{
-	currencyid:60,
-	networkid:4,
-	exists: true,
-}
+"payload":"viewed"
 }
 ```
 
@@ -241,10 +237,6 @@ same as `join:multisig`
 "from":"multy",  
 "to":"ur userid",  
 "date":1531820490, 
-"payload":{
-	currencyid:60,
-	networkid:4,
-	exists: true,
-}
+"payload":"declined"
 }
 ```
