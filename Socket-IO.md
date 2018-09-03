@@ -1,8 +1,4 @@
 
-
-
-
-
 ## Contents
 *  [Connection](Socket-IO#conn)
 *  [Socket events](Socket-IO#events)
@@ -93,6 +89,11 @@ Base message is looks like :
 
 "type":**check multisig = 5** can everyone who have an invite code  
 
+"type":**view transaction = 6** only members can view
+
+"type":**decline transaction = 7** only members can decline
+
+
 
 `Payload: `
 ```
@@ -100,10 +101,11 @@ Base message is looks like :
 "userid":"userid",  
 "address":"0xAddress",  
 "invitecode":"kek",  
-"addressto":"0xAddressTo", //omitempty
+"addresstokick":"0xAddressTo", //omitempty
 "walletindex":0,  
 "currencyid":60,  
 "networkid":1  
+"txid": "tx" // for view or decline
 }
 ```
 
@@ -192,6 +194,45 @@ same as `join:multisig`
 ```
 
 `check:multisig`:
+
+1. Reqester 
+```
+{  
+"type":5,
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":{
+	currencyid:60,
+	networkid:4,
+	exists: true,
+}
+}
+```
+
+
+"type":**view transaction = 6** only members can view
+
+"type":**decline transaction = 7** only members can decline
+
+`view transaction = 6`:
+
+1. Reqester 
+```
+{  
+"type":5,
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":{
+	currencyid:60,
+	networkid:4,
+	exists: true,
+}
+}
+```
+
+`decline transaction = 7`:
 
 1. Reqester 
 ```
