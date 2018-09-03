@@ -245,7 +245,8 @@ same as `join:multisig`
 
 `message:recieve:userid`:
 
-notify on deploy ms
+**notify on deploy ms**
+```
 {  
 "type":8,
 "from":"multy",  
@@ -277,3 +278,22 @@ notify on deploy ms
     "ownersCount":0
 }
 }
+```
+
+Notify on transaction
+
+
+"type":**NotifyPaymentReq  =  9**
+"type":**NotifyIncomingTx  =  10**
+"type":**NotifyConfirmTx  =  11**
+"type":**NotifyRevokeTx  =  12**
+
+```
+{  
+"type": 9,
+"from":"multy",  
+"to":"ur userid",  
+"date":1531820490, 
+"payload":{ transaction}
+}
+```
