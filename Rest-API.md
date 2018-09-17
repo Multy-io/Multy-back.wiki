@@ -1,5 +1,6 @@
 
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -1539,4 +1540,15 @@ Create account ,add to wallet
 }
 
 
+```
+
+## POST `/api/v1/resync/wallet/:currencyid/:networkid/:walletindex`
+
+!!NOT WORKING ON IMPORTED WALLETS!!
+
+Create account ,add to wallet
+### Request
+```json
+{
+}
 ```
