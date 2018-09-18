@@ -1,6 +1,4 @@
 
-
-
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -282,6 +280,29 @@ curl --request POST \
 	"time": 1532533997
 }
 ```
+
+Import Multisig 
+
+```
+{
+	"currencyID": 60,
+	"networkID": 4,
+	"address": "0xfad9edb6094fc4909c6f1b236ca4dd77c1165f53",
+	"addressIndex": 0,
+	"walletIndex": 0,
+	"walletName": "imp ms",
+	"isImported": true,
+	"multisig": {
+		"isMultisig": true,
+		"signaturesRequired": 2,
+		"ownersCount": 2,
+		"inviteCode": "",
+		"isImported": true,
+		"contractAddress": "0x39a7873d3827ee26f222E47eb283BF3b7d60e377"
+	}
+}
+```
+
 
 ## Deleting wallet
 This method accepts  custom 3 parameters :
