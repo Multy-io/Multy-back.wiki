@@ -52,7 +52,7 @@ All of them you should setup by yourself. Configs are listed here: [LINK].
 In order to setup BTC download btcd and laucnh it using following command:
 
 ```bash
-btcd --configfile=config.сщтабля
+btcd --configfile=config.conf
 ```
 
 As we using RPC you should generate rpc.cert and rpc.key by yourself.
