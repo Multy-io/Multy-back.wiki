@@ -298,17 +298,44 @@ Notify on transaction
 }
 ```
 
-**AirDrop Runtime flow**
+##AirDrop Runtime flow##
+
+### Receiver ON
 Fires by potential receiver on application startup (as for airdrop flow v2) 
 
 `event:startup:receiver:on`:
 
-Request packet
+***Request packet***
 ```
 {"userid": "someuserid", "usercode": "someusercode"}
 ```
 
-Response packet
+***Response packet***
 ```
 ["ok"]
+```
+
+### Receivers available
+Fires by sender to get receivers and their available wallets (as for airdrop flow v2) 
+
+`event:startup:receiver:available`
+
+***Request packet***
+```
+{"ids": ["bluetoothIdentifier1", "bluetoothIdentifier2"]}
+```
+
+***Response packet***
+```
+{
+  "userid": "someuserId",
+  "usercode": "bluetoothIdentifier2",
+  "supportedAddresses": [
+    {
+      "currencyid": 60,
+      "networkid": 1,
+      "address": "0xsupportedAddress"
+    }
+  ]
+}
 ```
