@@ -298,7 +298,7 @@ Notify on transaction
 }
 ```
 
-##AirDrop Runtime flow
+## AirDrop Runtime flow
 
 ### Receiver ON
 Fires by potential receiver on application startup (as for airdrop flow v2) 
