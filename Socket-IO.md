@@ -297,3 +297,18 @@ Notify on transaction
 "payload":{ transaction}
 }
 ```
+
+**AirDrop Runtime flow**
+Fires by potential receiver on application startup (as for airdrop flow v2) 
+
+`event:startup:receiver:on`:
+
+Request packet
+```
+{"userid": "someuserid", "usercode": "someusercode"}
+```
+
+Response packet
+```
+["ok"]
+```
