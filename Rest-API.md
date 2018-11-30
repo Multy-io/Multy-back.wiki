@@ -1573,3 +1573,33 @@ Create account ,add to wallet
 {
 }
 ```
+
+## GET `/api/v1/exchanger/supported_currencies`
+Returns supported currencies in exchanger, any pair combination can be exchanged
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "currencies": ["eth", "btc", "xmr", "sc"]
+}
+```
+
+## POST `/api/v1/exchanger/exchange_amount`
+Get amount you want to exchange and returns amount you will be credited
+### Request
+```json
+{
+  "from": "eth",
+  "to": "btc",
+  "amount": 1.5
+}
+```
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "amount": 0.2
+}
+```
