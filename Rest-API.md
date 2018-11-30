@@ -1603,3 +1603,26 @@ Get amount you want to exchange and returns amount you will be credited
   "amount": 0.2
 }
 ```
+
+
+## POST `/api/v1/exchanger/transaction`
+Create exchange transaction
+### Request
+```json
+{
+  "from": "eth",
+  "to": "btc",
+  "amount": 1.5,
+  "address": "0xtargetCurrencyAddress"
+}
+```
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "transactionId": "qo83eunzueh3j5e",
+  "payinAddress": "0xpayinAddress",
+  "payoutAddress": "0xpayoutAddress"
+}
+```
