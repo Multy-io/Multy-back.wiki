@@ -1641,7 +1641,7 @@ Create exchange transaction
   "code": 200,
   "message": "OK",
   "transactionId": "qo83eunzueh3j5e",
-  "payinAddress": "0xpayinAddress",
+  "payinAddress": "0xpayinAddress", // address to send
   "payoutAddress": "0xpayoutAddress"
 }
 ```
