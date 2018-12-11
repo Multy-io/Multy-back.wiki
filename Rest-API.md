@@ -1,4 +1,5 @@
 
+
 ## Authentification
 Here's an example of authentification method. It returns your JWT token.
 
@@ -1593,6 +1594,24 @@ Get amount you want to exchange and returns amount you will be credited
   "from": "eth",
   "to": "btc",
   "amount": 1.5
+}
+```
+### Response
+```json
+{
+  "code": 200,
+  "message": "OK",
+  "amount": 0.2
+}
+```
+
+## POST `/api/v1/exchanger/minimum_amount`
+Get amount you want to exchange and returns amount you will be credited
+### Request
+```json
+{
+  "from": "eth",
+  "to": "btc",
 }
 ```
 ### Response
