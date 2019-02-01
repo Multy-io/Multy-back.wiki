@@ -1619,7 +1619,7 @@ Get amount you want to exchange and returns amount you will be credited
 {
   "code": 200,
   "message": "OK",
-  "amount": 0.2
+  "amount": "0.2"
 }
 ```
 
